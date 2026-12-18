@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISM Practice | Choose a Topic</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .intro{background:#153e30;color:#fff;border-radius:22px;padding:42px;margin-bottom:42px}
+    .intro .kicker{color:#a5d8ba;margin:0}.intro h1{font-size:40px;line-height:1.15;margin:12px 0}.intro p{color:#d2e3d9;max-width:560px;line-height:1.7;font-size:14px}
+    .topic-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.topic-heading h2{font-size:24px;margin:0}.topic-heading span{color:var(--muted);font-size:12px}
+    .topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.topic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);transition:.2s;min-height:116px}
+    .topic:hover{transform:translateY(-3px);border-color:#a9cbb7;box-shadow:0 12px 28px #183c2a0d}.topic-icon{width:52px;height:52px;border-radius:15px;background:#e8f4ed;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+    .topic-copy{flex:1}.topic-copy strong{display:block;font:700 15px Manrope;margin-bottom:6px}.topic-copy small{font-size:11px;color:var(--muted);line-height:1.5}.arrow{color:var(--green);font-size:20px}
+    footer{border-top:1px solid var(--line);padding:22px max(calc((100% - 1050px)/2),22px);display:flex;justify-content:space-between;color:#8a9890;font-size:11px}
+    @media(max-width:620px){.intro{padding:30px 23px}.intro h1{font-size:32px}.topics{grid-template-columns:1fr}.topic-heading{align-items:start;gap:7px;flex-direction:column}footer{padding:18px}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> ISM Practice</a></header>
+  <main>
+    <section class="intro">
+      <div class="kicker">YOUR PERSONAL PRACTICE SPACE</div>
+      <h1>Choose a topic.<br>Test what you know.</h1>
+      <p>Select any topic below to open its questions. Answer five questions at a time, submit each answer, and see the correct answer with an explanation.</p>
+    </section>
+    <div class="topic-heading"><h2>Available Topics</h2><span>Choose a topic to begin</span></div>
+    <section class="topics">
+      <a class="topic" href="lec1a.html"><span class="topic-icon">💻</span><span class="topic-copy"><strong>lecture 1A</strong><small>Information Systems Infrastructure and Emerging Technologies</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec1b.html"><span class="topic-icon">🌐</span><span class="topic-copy"><strong>lecture 1B</strong><small>Information Systems Infrastructure and Emerging Technologies.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec2a.html"><span class="topic-icon">⌨️</span><span class="topic-copy"><strong>lecture 2A</strong><small>OVER VIEW OF ORGANIZATIONAL HIERARCHYANDLEVELS.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec2b.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 2B</strong><small>RELATIONSHIP BETWEEN THE DIFFERENT INFORMATIONSYSTEMS.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec3a.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 3A</strong><small>THE CONCEPT OF A NETWORK.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec3b.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 3B</strong><small>BUSINESS VALUE OF TELECOMMUNICATION NETWORKS.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec4a.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 4A</strong><small> E-BUSINESS AND E-COMMERCESYSTEMS.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec4b.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 4B</strong><small>CRM AND ERP.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec4c.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 4C</strong><small>SCM.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec5a.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 5A</strong><small>INFORMATION SYSTEM AND SOCIETY.</small></span><span class="arrow">→</span></a>
+      <a class="topic" href="lec5b.html"><span class="topic-icon">📱</span><span class="topic-copy"><strong>lecture 5B</strong><small> SOCIAL ISSUESIN INFORMATIONSYSTEM.</small></span><span class="arrow">→</span></a>
+   
+   
+    </section>
+  </main>
+  <footer><strong>MCQ Practice</strong><span>Keep practising. Keep progressing.</span></footer>
+</body>
+</html>

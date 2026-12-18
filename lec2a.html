@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+
+const questions = [
+  [
+    "What does SDLC stand for?",
+    [
+      "Software Design and Logic Control",
+      "Software Development Life Cycle",
+      "System Development and Learning Cycle",
+      "Software Deployment Life Control"
+    ],
+    1,
+    "SDLC stands for Software Development Life Cycle, a systematic process outlining the tasks involved in software development."
+  ],
+  [
+    "What is the main purpose of SDLC?",
+    [
+      "To eliminate all software developers",
+      "To ensure alignment with business goals, cost efficiency, and quality assurance",
+      "To avoid testing software",
+      "To focus only on software design"
+    ],
+    1,
+    "SDLC helps ensure that software projects meet business goals while maintaining cost efficiency and quality."
+  ],
+  [
+    "Which of the following is NOT listed as a key phase of SDLC?",
+    [
+      "Planning",
+      "Analysis",
+      "Marketing",
+      "Maintenance"
+    ],
+    2,
+    "The lecture identifies Planning, Analysis, Design, Implementation, Testing, Deployment, and Maintenance as key phases."
+  ],
+  [
+    "Which factor should be considered when choosing an SDLC model?",
+    [
+      "Project requirements",
+      "Team expertise",
+      "Client involvement",
+      "All of the above"
+    ],
+    3,
+    "The choice of SDLC model depends on project requirements, team expertise, client involvement, and risk factors."
+  ],
+  [
+    "Which SDLC model follows a linear sequence of phases?",
+    [
+      "Agile",
+      "Spiral",
+      "Waterfall",
+      "Iterative"
+    ],
+    2,
+    "Waterfall follows a linear sequence in which one phase is completed before moving to the next."
+  ],
+  [
+    "Which of the following best describes the Waterfall model?",
+    [
+      "Continuous development without planning",
+      "Sequential and non-iterative development",
+      "Development based entirely on risk analysis",
+      "Repeated development cycles"
+    ],
+    1,
+    "Waterfall is a sequential, non-iterative software development approach."
+  ],
+  [
+    "Which of these is a characteristic of the Waterfall model?",
+    [
+      "Frequent changes throughout development",
+      "No documentation",
+      "Upfront planning and clear documentation",
+      "Continuous incremental delivery"
+    ],
+    2,
+    "Waterfall emphasizes upfront planning and clear documentation throughout its phases."
+  ],
+  [
+    "Which project was presented as a successful Waterfall case study?",
+    [
+      "Spotify's music platform",
+      "NASA's Apollo Software",
+      "FBI Virtual Case File System",
+      "IRS Tax System Modernization"
+    ],
+    1,
+    "NASA's Apollo Software was presented as a successful Waterfall case study because of stable requirements, rigorous testing, and clear milestones."
+  ],
+  [
+    "Why was Waterfall effective for NASA's Apollo Software?",
+    [
+      "It required no testing",
+      "It allowed unlimited requirement changes",
+      "It had stable requirements, rigorous testing, and clear milestones",
+      "It avoided documentation"
+    ],
+    2,
+    "The lecture identifies stable requirements, rigorous testing, and clear milestones as reasons for its success."
+  ],
+  [
+    "Which project was presented as a failed Waterfall case study?",
+    [
+      "Boeing's Flight Control Systems",
+      "The Denver Airport Baggage Handling System",
+      "Spotify's music platform",
+      "IBM's OS/360"
+    ],
+    1,
+    "The Denver Airport Baggage Handling System was presented as a Waterfall failure case study."
+  ],
+  [
+    "What caused problems in the Denver Airport Baggage Handling System?",
+    [
+      "Too much customer involvement",
+      "Unforeseen changes that caused missed deadlines and costly overruns",
+      "Lack of software developers",
+      "Excessive incremental delivery"
+    ],
+    1,
+    "Unforeseen changes exposed Waterfall's inflexibility, resulting in missed deadlines and costly overruns."
+  ],
+  [
+    "Which is a major strength of the Waterfall model?",
+    [
+      "Easy to understand",
+      "Unlimited flexibility",
+      "Continuous customer feedback",
+      "Frequent changes in scope"
+    ],
+    0,
+    "Waterfall is straightforward for teams to understand, follow, and implement."
+  ],
+  [
+    "How does Waterfall's use of clear milestones help a project?",
+    [
+      "It removes the need for planning",
+      "It makes progress easier to track",
+      "It prevents all project risks",
+      "It eliminates documentation"
+    ],
+    1,
+    "Each phase has distinct goals and deliverables, making project progress easier to monitor."
+  ],
+  [
+    "Waterfall is most suitable for which type of project?",
+    [
+      "Projects with constantly changing requirements",
+      "Small projects with unclear requirements",
+      "Projects with stable and well-defined requirements",
+      "Projects without defined objectives"
+    ],
+    2,
+    "Waterfall works best when customer needs are fully understood and requirements are unlikely to change."
+  ],
+  [
+    "What is one major weakness of the Waterfall model?",
+    [
+      "It has no defined phases",
+      "It is inflexible to changes",
+      "It does not support documentation",
+      "It requires continuous customer involvement"
+    ],
+    1,
+    "Modifying a completed Waterfall phase can be difficult and costly."
+  ],
+  [
+    "Why can Waterfall lead to late discovery of issues?",
+    [
+      "Testing is conducted only after development",
+      "Planning is repeated daily",
+      "Users test every line of code",
+      "Development is performed without requirements"
+    ],
+    0,
+    "The lecture explains that testing occurs after development, which can delay the discovery of significant flaws."
+  ],
+  [
+    "Which model focuses on collaboration, customer satisfaction, and working software?",
+    [
+      "Waterfall",
+      "V-Model",
+      "Agile",
+      "Big Bang"
+    ],
+    2,
+    "Agile emphasizes collaboration, customer satisfaction, and frequent delivery of working software."
+  ],
+  [
+    "Which is a key feature of the Agile model?",
+    [
+      "Sequential development only",
+      "Incremental delivery",
+      "No stakeholder collaboration",
+      "Fixed requirements throughout the project"
+    ],
+    1,
+    "Agile delivers software incrementally and allows requirements to adapt."
+  ],
+  [
+    "How does Agile handle changing requirements?",
+    [
+      "It rejects all changes",
+      "It requires restarting the entire project",
+      "It adapts to changing requirements",
+      "It only accepts changes after deployment"
+    ],
+    2,
+    "Agile is designed to accommodate changing requirements through iterative development and feedback."
+  ],
+  [
+    "Which project was presented as a successful Agile case study?",
+    [
+      "Spotify's music platform",
+      "Denver Airport Baggage Handling System",
+      "Ariane 5 Rocket",
+      "FBI Virtual Case File System"
+    ],
+    0,
+    "Spotify's music platform was presented as a successful Agile case study."
+  ],
+  [
+    "Why was Agile successful for Spotify's music platform according to the lecture?",
+    [
+      "It avoided user feedback",
+      "It enabled rapid iteration, innovation, and adaptation to user feedback",
+      "It used only sequential development",
+      "It eliminated collaboration"
+    ],
+    1,
+    "Agile enabled Spotify to iterate rapidly, innovate, and adapt to user feedback."
+  ],
+  [
+    "Which project was presented as a failed Agile case study?",
+    [
+      "NASA's Apollo Software",
+      "Healthcare.gov initial rollout",
+      "IBM's OS/360",
+      "Boeing's Flight Control Systems"
+    ],
+    1,
+    "The initial Healthcare.gov rollout in 2013 was presented as an Agile failure case study."
+  ],
+  [
+    "What was identified as a cause of the Healthcare.gov initial rollout problems?",
+    [
+      "Poor coordination among Agile teams",
+      "Too much documentation",
+      "Stable requirements",
+      "Excessive risk analysis"
+    ],
+    0,
+    "Poor coordination among Agile teams led to significant integration issues."
+  ],
+  [
+    "Which Agile strength ensures that the product aligns with user requirements?",
+    [
+      "Customer-centric approach",
+      "Rigid documentation",
+      "Sequential development",
+      "Limited stakeholder involvement"
+    ],
+    0,
+    "Continuous collaboration with stakeholders helps ensure that the final product meets user requirements."
+  ],
+  [
+    "How does Agile help identify software problems early?",
+    [
+      "By avoiding testing",
+      "Through continuous testing throughout development",
+      "By testing only after deployment",
+      "By removing user feedback"
+    ],
+    1,
+    "Continuous testing helps identify and fix issues earlier in the development cycle."
+  ],
+  [
+    "What is one weakness of the Agile model?",
+    [
+      "It cannot accommodate changes",
+      "It always requires fixed requirements",
+      "Its lack of a defined scope can make budgets and timelines less predictable",
+      "It does not support collaboration"
+    ],
+    2,
+    "The lack of a clearly defined scope can make timelines, budgets, and deliverables less predictable."
+  ],
+  [
+    "What is scope creep in Agile development?",
+    [
+      "Reducing the number of developers",
+      "Continuous changes that expand project requirements",
+      "Removing all project features",
+      "Completing the project before testing"
+    ],
+    1,
+    "Continuous changes can expand the project scope, potentially increasing costs or delaying completion."
+  ],
+  [
+    "What does the V in V-Model represent in the lecture?",
+    [
+      "Version",
+      "Validation",
+      "Verification and Validation",
+      "Visualisation"
+    ],
+    2,
+    "The V-Model stands for Verification and Validation and emphasizes testing at each development stage."
+  ],
+  [
+    "The V-Model is an extension of which traditional model?",
+    [
+      "Agile",
+      "Waterfall",
+      "Spiral",
+      "Big Bang"
+    ],
+    1,
+    "The V-Model is described as an extension of the traditional Waterfall model."
+  ],
+  [
+    "What is the main focus of the V-Model?",
+    [
+      "Avoiding software testing",
+      "Early and thorough testing at each stage",
+      "Delivering software without documentation",
+      "Changing requirements continuously"
+    ],
+    1,
+    "The V-Model emphasizes early test planning, verification, validation, and defect prevention."
+  ],
+  [
+    "Which project was presented as a successful V-Model case study?",
+    [
+      "Boeing's Flight Control Systems",
+      "Spotify's music platform",
+      "IRS Tax System Modernization",
+      "Denver Airport Baggage Handling System"
+    ],
+    0,
+    "Boeing's Flight Control Systems was presented as a successful V-Model case study."
+  ],
+  [
+    "Why was the V-Model considered successful for Boeing's Flight Control Systems?",
+    [
+      "It avoided testing",
+      "Rigorous testing ensured safety-critical compliance",
+      "It allowed unlimited scope changes",
+      "It removed the need for validation"
+    ],
+    1,
+    "Rigorous testing helped ensure compliance with safety-critical requirements."
+  ],
+  [
+    "Which project was presented as a failed V-Model case study?",
+    [
+      "NASA's Apollo Software",
+      "Ariane 5 Rocket Failure",
+      "Spotify's music platform",
+      "IBM's OS/360"
+    ],
+    1,
+    "The Ariane 5 Rocket Failure in 1996 was presented as a V-Model failure case study."
+  ],
+  [
+    "What reason was given for the Ariane 5 Rocket Failure?",
+    [
+      "Poor customer feedback",
+      "Inadequate testing for software reused from Ariane 4",
+      "Too many Agile iterations",
+      "Lack of project documentation"
+    ],
+    1,
+    "The lecture identifies inadequate testing of software reused from Ariane 4 as the reason."
+  ],
+  [
+    "Which is a strength of the V-Model?",
+    [
+      "No defined stages",
+      "Early defect detection",
+      "Unlimited requirement changes",
+      "No testing activities"
+    ],
+    1,
+    "Testing activities are planned early, increasing the chances of identifying defects and mismatched requirements."
+  ],
+  [
+    "How does the V-Model help ensure high software quality?",
+    [
+      "By removing quality assurance",
+      "By emphasizing continuous verification and validation",
+      "By avoiding documentation",
+      "By testing only after deployment"
+    ],
+    1,
+    "The V-Model emphasizes verification and validation, alongside detailed documentation, to support quality assurance."
+  ],
+  [
+    "Which type of project is best suited to the V-Model?",
+    [
+      "Projects with constantly changing requirements",
+      "Projects with unclear requirements",
+      "Projects with well-defined and stable requirements",
+      "Projects with no testing requirements"
+    ],
+    2,
+    "The V-Model works well when requirements are clear and unlikely to change."
+  ],
+  [
+    "What is one weakness of the V-Model?",
+    [
+      "It has no testing structure",
+      "It is inflexible when requirements change",
+      "It does not define project stages",
+      "It cannot detect defects"
+    ],
+    1,
+    "The V-Model does not easily accommodate requirement changes once development has started."
+  ],
+  [
+    "When are users typically involved in the V-Model according to the lecture?",
+    [
+      "Every day throughout development",
+      "Only during implementation",
+      "During requirements gathering and acceptance testing",
+      "Only after maintenance"
+    ],
+    2,
+    "The lecture states that users are typically involved during requirements gathering and acceptance testing."
+  ],
+  [
+    "What is the Iterative Model?",
+    [
+      "A model that completes all development in one step",
+      "A repetition of phases in small cycles until the product is complete",
+      "A model that avoids testing",
+      "A model based only on documentation"
+    ],
+    1,
+    "The Iterative Model repeats development phases in smaller cycles until the product is complete."
+  ],
+  [
+    "Which is a key feature of the Iterative Model?",
+    [
+      "Early delivery of functional components",
+      "No product improvement",
+      "No testing between cycles",
+      "Fixed development without repetition"
+    ],
+    0,
+    "The Iterative Model allows functional components to be delivered early."
+  ],
+  [
+    "Which project was presented as a successful Iterative Model case study?",
+    [
+      "Healthcare.gov",
+      "IBM's OS/360 development",
+      "Ariane 5 Rocket",
+      "Denver Airport Baggage Handling System"
+    ],
+    1,
+    "IBM's OS/360 development was presented as a successful Iterative Model case study."
+  ],
+  [
+    "What was a reason for the success of IBM's OS/360 development?",
+    [
+      "Avoiding modular updates",
+      "Iterative design allowed modular updates and testing",
+      "No testing was required",
+      "The project used no development cycles"
+    ],
+    1,
+    "Iterative design allowed modular updates and testing during development."
+  ],
+  [
+    "Which project was presented as a failed Iterative Model case study?",
+    [
+      "FBI Virtual Case File System",
+      "Spotify's music platform",
+      "NASA's Apollo Software",
+      "Boeing's Flight Control Systems"
+    ],
+    0,
+    "The FBI Virtual Case File System in 2005 was presented as a failed Iterative Model case study."
+  ],
+  [
+    "What contributed to the failure of the FBI Virtual Case File System?",
+    [
+      "Stable requirements and clear milestones",
+      "Poor communication and iterative changes that led to wasted effort",
+      "Too much customer satisfaction",
+      "Early delivery of all components"
+    ],
+    1,
+    "Poor communication and iterative changes led to wasted effort and eventual abandonment."
+  ],
+  [
+    "Which of the following is a strength of the Iterative Model?",
+    [
+      "It prevents all requirement changes",
+      "It allows adaptability to evolving requirements",
+      "It does not support defect correction",
+      "It eliminates the need for planning"
+    ],
+    1,
+    "The Iterative Model can adapt to evolving requirements through repeated development cycles."
+  ],
+  [
+    "Which is a weakness of the Iterative Model?",
+    [
+      "It cannot deliver products early",
+      "It is resource-intensive",
+      "It does not allow improvements",
+      "It cannot isolate defects"
+    ],
+    1,
+    "The Iterative Model can require significant resources and skilled teams."
+  ],
+  [
+    "Which SDLC model emphasizes risk management through iterative cycles?",
+    [
+      "Waterfall",
+      "V-Model",
+      "Spiral",
+      "Big Bang"
+    ],
+    2,
+    "The Spiral Model combines iterative development with a strong emphasis on risk management."
+  ],
+  [
+    "Which sequence correctly represents the Spiral Model?",
+    [
+      "Testing → Deployment → Maintenance → Planning",
+      "Planning → Risk Analysis → Development → Evaluation",
+      "Design → Marketing → Testing → Sales",
+      "Implementation → Maintenance → Planning → Analysis"
+    ],
+    1,
+    "The Spiral Model follows Planning, Risk Analysis, Development, and Evaluation in repeated cycles."
+  ],
+  [
+    "Which type of project is suitable for the Spiral Model?",
+    [
+      "Very small projects with no risks",
+      "Large and complex projects",
+      "Projects without planning",
+      "Projects with no client involvement"
+    ],
+    1,
+    "The Spiral Model is suitable for large and complex projects because of its risk management focus."
+  ],
+  [
+    "Which project was presented as a successful Spiral Model case study?",
+    [
+      "US Department of Defense systems",
+      "Denver Airport Baggage Handling System",
+      "FBI Virtual Case File System",
+      "Healthcare.gov"
+    ],
+    0,
+    "US Department of Defense systems were presented as a successful Spiral Model case study."
+  ],
+  [
+    "What was the reason for the success of the US Department of Defense systems in the Spiral Model case study?",
+    [
+      "Avoiding risk assessment",
+      "Risk analysis prevented costly errors in complex systems",
+      "No planning was required",
+      "Development was completed in one cycle"
+    ],
+    1,
+    "Risk analysis helped prevent costly errors in complex systems."
+  ],
+  [
+    "Which project was presented as a failed Spiral Model case study?",
+    [
+      "NASA's Apollo Software",
+      "IRS Tax System Modernization",
+      "Spotify's music platform",
+      "IBM's OS/360"
+    ],
+    1,
+    "IRS Tax System Modernization was presented as a failed Spiral Model case study."
+  ],
+  [
+    "What caused problems in the IRS Tax System Modernization case study?",
+    [
+      "Overemphasis on risk analysis caused delays and budget overruns",
+      "Lack of any risk analysis",
+      "Too much incremental delivery",
+      "Failure to document requirements"
+    ],
+    0,
+    "The lecture identifies overemphasis on risk analysis as a cause of delays and budget overruns."
+  ],
+  [
+    "Which is a major strength of the Spiral Model?",
+    [
+      "Rigid sequential development",
+      "Strong risk management framework",
+      "No client involvement",
+      "No evaluation stage"
+    ],
+    1,
+    "The Spiral Model provides a strong risk management framework."
+  ],
+  [
+    "Which is a weakness of the Spiral Model?",
+    [
+      "It cannot manage risks",
+      "It is always suitable for small projects",
+      "It requires skilled risk analysts and can be expensive for small projects",
+      "It does not support iterative development"
+    ],
+    2,
+    "The Spiral Model requires skilled risk analysts and may be expensive or complex for smaller projects."
+  ]
+
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

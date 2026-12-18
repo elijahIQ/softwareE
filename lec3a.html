@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+ const questions = [
+  [
+    "What is Requirements Engineering (RE)?",
+    [
+      "The process of writing computer programs only",
+      "A systematic process of identifying, analyzing, documenting, validating, and managing software requirements",
+      "The process of installing software",
+      "The process of designing computer hardware"
+    ],
+    1,
+    "Requirements Engineering systematically identifies, analyzes, documents, validates, and manages software system requirements."
+  ],
+  [
+    "What do functional requirements specify?",
+    [
+      "How much a system costs",
+      "What a system is supposed to do",
+      "The physical size of a computer",
+      "The number of developers on a project"
+    ],
+    1,
+    "Functional requirements describe the specific functions or services a system must provide."
+  ],
+  [
+    "What do non-functional requirements describe?",
+    [
+      "Only the system's user interface",
+      "The programming language used",
+      "How a system performs under certain constraints",
+      "The number of system users"
+    ],
+    2,
+    "Non-functional requirements describe system qualities and conditions such as security, reliability, scalability, and performance."
+  ],
+  [
+    "Why is Requirements Engineering important?",
+    [
+      "It eliminates the need for software testing",
+      "It provides the foundation or blueprint for software development",
+      "It replaces project management",
+      "It prevents all changes to software"
+    ],
+    1,
+    "Requirements form the blueprint that guides the entire software development process."
+  ],
+  [
+    "Which of the following is a key benefit of Requirements Engineering?",
+    [
+      "Increased ambiguity",
+      "Reduced communication",
+      "Alignment of software capabilities with business goals",
+      "Elimination of stakeholder involvement"
+    ],
+    2,
+    "Requirements Engineering helps ensure that software capabilities support business objectives."
+  ],
+  [
+    "Which activity involves gathering requirements from stakeholders?",
+    [
+      "Analysis",
+      "Elicitation",
+      "Validation",
+      "Management"
+    ],
+    1,
+    "Elicitation is the process of gathering requirements from stakeholders."
+  ],
+  [
+    "What happens during requirements analysis?",
+    [
+      "The software is deployed",
+      "Requirements are evaluated and prioritized for feasibility and relevance",
+      "The system is deleted",
+      "Users are removed from the project"
+    ],
+    1,
+    "Analysis evaluates requirements and determines their feasibility, relevance, and priority."
+  ],
+  [
+    "What is requirements specification?",
+    [
+      "Testing the final product",
+      "Creating clear and unambiguous documentation of requirements",
+      "Installing the software",
+      "Assigning developers to tasks"
+    ],
+    1,
+    "Specification involves documenting requirements clearly, often in a Software Requirements Specification document."
+  ],
+  [
+    "What is the purpose of requirements validation?",
+    [
+      "To ensure requirements align with stakeholder needs and can be implemented",
+      "To increase project costs",
+      "To remove all project documentation",
+      "To prevent stakeholders from giving feedback"
+    ],
+    0,
+    "Validation checks whether requirements reflect stakeholder needs and are implementable."
+  ],
+  [
+    "Which Requirements Engineering activity handles changes as a project evolves?",
+    [
+      "Elicitation",
+      "Specification",
+      "Management",
+      "Deployment"
+    ],
+    2,
+    "Requirements management handles changes to requirements throughout the project."
+  ],
+  [
+    "How does Requirements Engineering help prevent errors?",
+    [
+      "By identifying potential issues early",
+      "By avoiding stakeholder communication",
+      "By delaying testing",
+      "By ignoring incomplete requirements"
+    ],
+    0,
+    "Identifying issues early reduces misunderstandings and costly rework later."
+  ],
+  [
+    "How does Requirements Engineering support scope management?",
+    [
+      "By allowing unlimited features",
+      "By clearly defining what is inside and outside the project scope",
+      "By removing project objectives",
+      "By avoiding requirement documentation"
+    ],
+    1,
+    "Clearly defined requirements help control project scope and reduce scope creep."
+  ],
+  [
+    "How do requirements improve communication?",
+    [
+      "They create a common language among stakeholders, developers, and testers",
+      "They prevent developers from communicating",
+      "They eliminate project meetings",
+      "They replace all technical documents"
+    ],
+    0,
+    "Documented requirements provide a shared understanding among stakeholders, developers, and testers."
+  ],
+  [
+    "Which of the following is a benefit of clear requirements?",
+    [
+      "More confusion",
+      "Reduced project focus",
+      "Better project execution",
+      "Increased ambiguity"
+    ],
+    2,
+    "Clear requirements eliminate ambiguity and improve project focus and execution."
+  ],
+  [
+    "What is the main difference between functional and non-functional requirements?",
+    [
+      "Functional requirements describe what the system does, while non-functional requirements describe how it performs",
+      "Functional requirements describe hardware, while non-functional requirements describe software",
+      "They mean exactly the same thing",
+      "Non-functional requirements describe only system users"
+    ],
+    0,
+    "Functional requirements specify system behaviour, while non-functional requirements specify performance and quality constraints."
+  ],
+  [
+    "Which of the following is an example of a functional requirement?",
+    [
+      "The system must be secure",
+      "The system must respond within three seconds",
+      "The system must authenticate users",
+      "The system must support 10,000 users"
+    ],
+    2,
+    "User authentication is a function that the system must perform."
+  ],
+  [
+    "Which of the following is an example of a non-functional requirement?",
+    [
+      "The system shall generate reports",
+      "The system shall process payments",
+      "The system shall allow users to log in",
+      "The system shall respond within three seconds"
+    ],
+    3,
+    "Response time is a performance requirement and therefore non-functional."
+  ],
+  [
+    "Which of the following is NOT listed as an example of a non-functional requirement?",
+    [
+      "Scalability",
+      "Reliability",
+      "Security",
+      "Report generation"
+    ],
+    3,
+    "Report generation describes a system function, whereas scalability, reliability, and security are non-functional qualities."
+  ],
+  [
+    "What is ambiguity in requirements gathering?",
+    [
+      "Requirements that are clearly defined",
+      "Requirements that are vague or incomplete",
+      "Requirements that have been fully tested",
+      "Requirements that cannot change"
+    ],
+    1,
+    "Ambiguity occurs when stakeholders provide vague or incomplete requirements that are difficult to interpret."
+  ],
+  [
+    "A stakeholder requests a 'user-friendly system' without explaining what that means. What challenge does this represent?",
+    [
+      "Scope management",
+      "Ambiguity in requirements",
+      "Version control",
+      "System deployment"
+    ],
+    1,
+    "The phrase 'user-friendly' is vague unless it is explained using clear and measurable expectations."
+  ],
+  [
+    "What can communication barriers cause during requirements gathering?",
+    [
+      "Improved system performance",
+      "Overlooked or misinterpreted requirements",
+      "Automatic project completion",
+      "Reduced need for documentation"
+    ],
+    1,
+    "Language differences, technical knowledge, and communication styles can lead to misunderstandings."
+  ],
+  [
+    "What is the likely impact of changing requirements during a project?",
+    [
+      "Reduced project scope automatically",
+      "Scope creep, increased costs, and extended timelines",
+      "Elimination of project risks",
+      "Guaranteed early delivery"
+    ],
+    1,
+    "Changes introduced during development can expand scope, increase costs, and delay completion."
+  ],
+  [
+    "What happens when stakeholders have conflicting priorities?",
+    [
+      "All requirements become identical",
+      "Delays or compromises may occur",
+      "The project no longer needs planning",
+      "The software automatically becomes more secure"
+    ],
+    1,
+    "Different stakeholder goals can conflict, causing delays or compromises that may not satisfy everyone."
+  ],
+  [
+    "What is a possible consequence of a lack of stakeholder involvement?",
+    [
+      "Important details may be missed",
+      "Requirements become automatically complete",
+      "Development costs always decrease",
+      "All technical problems disappear"
+    ],
+    0,
+    "When stakeholders are unavailable or unwilling to participate, important requirements may be overlooked."
+  ],
+  [
+    "What can happen when non-functional requirements are overlooked?",
+    [
+      "The system always becomes faster",
+      "The system may work functionally but fail under real-world conditions",
+      "The system requires no maintenance",
+      "The system becomes easier to scale automatically"
+    ],
+    1,
+    "A system may provide the required features but fail under high traffic or have poor security or performance."
+  ],
+  [
+    "Which challenge occurs when cultural differences and organizational hierarchies impede collaboration?",
+    [
+      "Cultural and organizational differences",
+      "Version control",
+      "Prototyping",
+      "Requirements validation"
+    ],
+    0,
+    "Cultural differences, organizational silos, and hierarchies can create collaboration difficulties."
+  ],
+  [
+    "What is the impact of unrealistic stakeholder expectations?",
+    [
+      "Guaranteed project success",
+      "Frustration, project delays, and potential failure",
+      "Reduced project complexity",
+      "Automatic improvement in quality"
+    ],
+    1,
+    "Unrealistic expectations about time, budget, or feasibility can cause frustration and project failure."
+  ],
+  [
+    "What can happen when insufficient elicitation techniques are used?",
+    [
+      "Requirements become more accurate automatically",
+      "Requirements may be incomplete or inaccurate",
+      "All stakeholders become involved",
+      "Documentation is no longer necessary"
+    ],
+    1,
+    "Relying on too few elicitation techniques can limit the depth and accuracy of gathered requirements."
+  ],
+  [
+    "What is a possible impact of poor requirements documentation?",
+    [
+      "Improved traceability",
+      "Reduced implementation errors",
+      "Confusion and increased errors",
+      "Automatic stakeholder agreement"
+    ],
+    2,
+    "Unclear or inconsistent documentation can create confusion during implementation and reduce traceability."
+  ],
+  [
+    "What does limited domain understanding mean?",
+    [
+      "The development team lacks expertise in the client's industry or field",
+      "The client has too many computers",
+      "The system has too many users",
+      "The software has been fully deployed"
+    ],
+    0,
+    "Limited domain understanding occurs when developers lack the industry knowledge needed to interpret requirements accurately."
+  ],
+  [
+    "Which elicitation technique involves structured or unstructured discussions with stakeholders?",
+    [
+      "Observation",
+      "Interviews",
+      "Prototyping",
+      "Version control"
+    ],
+    1,
+    "Interviews involve discussions with stakeholders to understand their needs and expectations."
+  ],
+  [
+    "Which elicitation technique is suitable for gathering information from large groups?",
+    [
+      "Surveys and questionnaires",
+      "Observation only",
+      "Prototyping only",
+      "System deployment"
+    ],
+    0,
+    "Surveys and questionnaires allow information to be collected from many people."
+  ],
+  [
+    "What is the main advantage of workshops during requirements elicitation?",
+    [
+      "They eliminate stakeholder participation",
+      "They encourage collaboration and engagement",
+      "They replace all testing",
+      "They prevent requirement changes"
+    ],
+    1,
+    "Workshops bring stakeholders and developers together to collaboratively identify and discuss requirements."
+  ],
+  [
+    "Which technique involves watching users interact with an existing system?",
+    [
+      "Interviews",
+      "Surveys",
+      "Observation",
+      "Specification"
+    ],
+    2,
+    "Observation involves examining user workflows and interactions with an existing system."
+  ],
+  [
+    "A developer creates an early mock-up of a mobile application to clarify requirements. Which technique is being used?",
+    [
+      "Observation",
+      "Prototyping",
+      "Version control",
+      "Change control"
+    ],
+    1,
+    "Prototyping creates early versions or mock-ups of features to help clarify requirements."
+  ],
+  [
+    "Which is a best practice in requirements elicitation?",
+    [
+      "Exclude project stakeholders",
+      "Include all key stakeholders",
+      "Avoid validating requirements",
+      "Use only one elicitation technique"
+    ],
+    1,
+    "Effective elicitation involves users, developers, and project managers."
+  ],
+  [
+    "What is iterative validation in requirements elicitation?",
+    [
+      "Validating requirements only after deployment",
+      "Continuously verifying understanding with stakeholders",
+      "Removing stakeholder feedback",
+      "Avoiding requirement reviews"
+    ],
+    1,
+    "Iterative validation involves continuously checking requirements with stakeholders to ensure they are understood correctly."
+  ],
+  [
+    "Why should multiple elicitation techniques be combined?",
+    [
+      "To increase confusion",
+      "To provide more thorough requirements coverage",
+      "To eliminate documentation",
+      "To reduce stakeholder involvement"
+    ],
+    1,
+    "Combining complementary methods, such as interviews and prototypes, helps gather more complete requirements."
+  ],
+  [
+    "Which of the following is a method of documenting requirements?",
+    [
+      "Use Cases",
+      "User Stories",
+      "System Requirements Specification",
+      "All of the above"
+    ],
+    3,
+    "The lecture identifies Use Cases, User Stories, and SRS documents as requirements documentation methods."
+  ],
+  [
+    "What do Use Cases primarily focus on?",
+    [
+      "Interactions between actors and the system",
+      "The cost of computer hardware",
+      "The salaries of developers",
+      "The programming language used"
+    ],
+    0,
+    "Use Cases describe interactions between actors and the software system."
+  ],
+  [
+    "Which statement correctly represents the User Story format?",
+    [
+      "When a system starts, it must run",
+      "As a [role], I want [feature], so that [benefit]",
+      "The system shall use a database",
+      "First design, then code, then deploy"
+    ],
+    1,
+    "The lecture gives the User Story structure as: As a role, I want a feature, so that I receive a benefit."
+  ],
+  [
+    "What does SRS stand for?",
+    [
+      "Software Response System",
+      "System Resource Software",
+      "Software Requirements Specification",
+      "Software Revision Structure"
+    ],
+    2,
+    "SRS stands for Software Requirements Specification, a formal document containing system requirements."
+  ],
+  [
+    "Which is an example of a functional requirement from the lecture?",
+    [
+      "The system shall respond within three seconds",
+      "The system shall generate monthly sales reports",
+      "The system shall support high traffic",
+      "The system shall be reliable"
+    ],
+    1,
+    "Generating monthly sales reports describes a function the system must perform."
+  ],
+  [
+    "Which is an example of a non-functional requirement from the lecture?",
+    [
+      "The system shall generate invoices",
+      "The system shall authenticate users",
+      "The system shall respond within three seconds for any query",
+      "The system shall process payments"
+    ],
+    2,
+    "A response-time limit is a performance constraint, making it a non-functional requirement."
+  ],
+  [
+    "What is the purpose of version control in requirements management?",
+    [
+      "To maintain a history of changes",
+      "To remove all previous requirements",
+      "To prevent developers from collaborating",
+      "To deploy the final software"
+    ],
+    0,
+    "Version control maintains a history of requirement changes."
+  ],
+  [
+    "What does traceability mean in requirements management?",
+    [
+      "Deleting outdated documents",
+      "Linking requirements to design, implementation, and test cases",
+      "Assigning passwords to stakeholders",
+      "Replacing requirements with source code"
+    ],
+    1,
+    "Traceability connects requirements to the related design, implementation, and testing activities."
+  ],
+  [
+    "What is the purpose of change control?",
+    [
+      "To accept every change without review",
+      "To assess the impact of new requirements",
+      "To prevent all stakeholder communication",
+      "To remove project documentation"
+    ],
+    1,
+    "Change control evaluates the effects of proposed requirement changes before they are adopted."
+  ],
+  [
+    "Which tool is described in the lecture as an Agile-focused tracking tool for managing user stories and tasks?",
+    [
+      "Trello",
+      "JIRA",
+      "IBM DOORS",
+      "Microsoft Paint"
+    ],
+    1,
+    "JIRA is described as an Agile-focused tracking tool for managing user stories and tasks."
+  ],
+  [
+    "Which tool uses visual task boards and is suitable for smaller teams?",
+    [
+      "Trello",
+      "JIRA",
+      "IBM DOORS",
+      "UML"
+    ],
+    0,
+    "Trello provides visual task boards suitable for smaller teams."
+  ],
+  [
+    "Which prioritization technique categorizes requirements as Must-have, Should-have, Could-have, and Won't-have?",
+    [
+      "Waterfall",
+      "MoSCoW",
+      "Spiral",
+      "V-Model"
+    ],
+    1,
+    "MoSCoW is a prioritization technique used to categorize requirements according to their importance."
+  ],
+  [
+    "Which is a characteristic of a best-case requirements engineering scenario?",
+    [
+      "Ambiguous requirements",
+      "Conflicting stakeholder priorities",
+      "Active stakeholder involvement and clearly documented requirements",
+      "Uncontrolled scope creep"
+    ],
+    2,
+    "The best-case scenario involves active stakeholder participation, alignment, clear documentation, and effective prioritization."
+  ],
+  [
+    "What was the best-case example presented in the lecture?",
+    [
+      "Government Tax System",
+      "Hospital Management System",
+      "Denver Airport Baggage System",
+      "FBI Virtual Case File System"
+    ],
+    1,
+    "The Hospital Management System was presented as a best-case example involving workshops and prototyping."
+  ],
+  [
+    "What contributed to the success of the Hospital Management System case study?",
+    [
+      "Poor communication",
+      "Stakeholder collaboration through workshops and prototyping",
+      "Lack of documentation",
+      "Uncontrolled requirement changes"
+    ],
+    1,
+    "Stakeholders collaborated through workshops and prototyping, helping ensure accurate requirements and timely delivery."
+  ],
+  [
+    "Which of the following describes a worst-case requirements engineering scenario?",
+    [
+      "Clear requirements and active stakeholders",
+      "Effective prioritization and validation",
+      "Ambiguous requirements, poor involvement, and uncontrolled scope creep",
+      "Continuous stakeholder collaboration"
+    ],
+    2,
+    "A worst-case scenario includes incomplete requirements, poor stakeholder involvement, conflicting priorities, and unstructured change management."
+  ],
+  [
+    "What was the worst-case example presented in the lecture's case study?",
+    [
+      "Hospital Management System",
+      "Government Tax System",
+      "Spotify Music Platform",
+      "NASA Apollo Software"
+    ],
+    1,
+    "The Government Tax System was presented as a worst-case example involving poor requirements gathering and miscommunication."
+  ],
+  [
+    "According to the lecture, what was the reported financial impact of the Government Tax System case study?",
+    [
+      "Over $5 million",
+      "Over $50 million",
+      "Over $500 million",
+      "Over $1 billion"
+    ],
+    2,
+    "The lecture states that poor requirements gathering and miscommunication caused over $500 million in losses due to rework and delays."
+  ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

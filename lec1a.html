@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+
+const questions = [
+
+    // WEEK 1: INTRODUCTION TO SOFTWARE ENGINEERING
+
+    [
+        "Which of the following best defines software?",
+        [
+            "A collection of physical computer components",
+            "A set of instructions, data, or programs that direct a computer to perform specific tasks",
+            "A device used for storing information",
+            "A network connecting different computers"
+        ],
+        1,
+        "Software is a set of instructions, data, or programs that direct a computer or programmable device to perform specific operations or tasks."
+    ],
+
+    [
+        "According to the lecture, software represents what in a computer system?",
+        [
+            "The physical structure of the computer",
+            "The electrical power supplied to the computer",
+            "The logic and intelligence that powers computer systems",
+            "The external devices connected to the computer"
+        ],
+        2,
+        "Software represents the logic and intelligence that powers computer systems and enables users to perform different tasks."
+    ],
+
+    [
+        "According to the IEEE definition, software consists of:",
+        [
+            "Computer programs, procedures, and possibly associated documentation and data",
+            "Hardware components and electrical circuits only",
+            "Internet connections and computer networks",
+            "Computer processors and memory devices"
+        ],
+        0,
+        "The IEEE defines software as computer programs, procedures, and possibly associated documentation and data pertaining to computer system operation."
+    ],
+
+    [
+        "Which organization is associated with the software definition presented in the lecture?",
+        [
+            "WHO",
+            "UNESCO",
+            "IEEE",
+            "NASA"
+        ],
+        2,
+        "IEEE is the organization associated with the formal software definition presented in the slides."
+    ],
+
+    [
+        "Which of the following is NOT identified as a core element of software?",
+        [
+            "Instructions",
+            "Data",
+            "Documentation",
+            "Computer hardware"
+        ],
+        3,
+        "The three core elements of software identified in the lecture are instructions, data, and documentation."
+    ],
+
+    [
+        "What is the primary purpose of instructions in software?",
+        [
+            "To provide electricity to the computer",
+            "To dictate what actions a computer system should perform",
+            "To physically connect computer devices",
+            "To manufacture computer processors"
+        ],
+        1,
+        "Instructions are programs or code that dictate the actions a computer system should perform."
+    ],
+
+    [
+        "In software, what does data refer to?",
+        [
+            "The physical components of a computer",
+            "The programming language used by developers",
+            "Information processed or stored by the software",
+            "The manuals used to install an operating system"
+        ],
+        2,
+        "Data refers to information that software processes or stores."
+    ],
+
+    [
+        "What is the main purpose of software documentation?",
+        [
+            "To help users and developers understand, modify, or maintain software",
+            "To increase the physical size of a computer",
+            "To replace the computer operating system",
+            "To prevent software from being updated"
+        ],
+        0,
+        "Documentation includes manuals and guides that help users and developers understand, modify, and maintain software."
+    ],
+
+    [
+        "Which of the following best describes system software?",
+        [
+            "Software designed only for entertainment",
+            "Software that helps users create documents",
+            "Software used exclusively for online communication",
+            "Software that provides core functionality for hardware to operate and interact with other software"
+        ],
+        3,
+        "System software provides the core functionality required for hardware operation and interaction with other software."
+    ],
+
+    [
+        "Which of the following is an example of system software?",
+        [
+            "Microsoft Word",
+            "Operating system",
+            "Google Chrome",
+            "WhatsApp"
+        ],
+        1,
+        "Operating systems are examples of system software because they manage hardware and provide core system functionality."
+    ],
+
+    [
+        "Which of the following is NOT an example of system software?",
+        [
+            "Device drivers",
+            "Operating systems",
+            "Word processors",
+            "Utility programs"
+        ],
+        2,
+        "Word processors are application software because they help end-users perform specific tasks."
+    ],
+
+    [
+        "What is the main function of application software?",
+        [
+            "To assist end-users in performing specific tasks",
+            "To control the physical manufacturing of computers",
+            "To replace all operating systems",
+            "To manage only computer hardware"
+        ],
+        0,
+        "Application software assists end-users in performing specific tasks such as writing documents and browsing the internet."
+    ],
+
+    [
+        "Which of the following is an example of application software?",
+        [
+            "Device driver",
+            "Operating system",
+            "System utility",
+            "Web browser"
+        ],
+        3,
+        "Web browsers are application software because they help users access and interact with websites."
+    ],
+
+    [
+        "What is middleware?",
+        [
+            "Software used only for designing graphics",
+            "A bridge between different software applications or systems that enables communication",
+            "Software responsible for manufacturing computer hardware",
+            "A programming language used for creating operating systems"
+        ],
+        1,
+        "Middleware connects different software applications or systems to enable communication between them."
+    ],
+
+    [
+        "Which of the following is an example of middleware?",
+        [
+            "A word processor",
+            "A computer keyboard driver",
+            "Database middleware connecting a front-end application to a back-end database",
+            "A photo editing application"
+        ],
+        2,
+        "Database middleware enables communication between front-end applications and back-end databases."
+    ],
+
+    [
+        "Which statement correctly distinguishes system software from application software?",
+        [
+            "System software supports hardware operation, while application software helps users perform specific tasks.",
+            "System software is always used for entertainment, while application software controls hardware.",
+            "Both types of software perform exactly the same functions.",
+            "Application software is responsible for managing computer processors."
+        ],
+        0,
+        "System software provides core hardware functionality, while application software helps end-users complete specific tasks."
+    ],
+
+    [
+        "Which software function involves executing tasks faster and more accurately without human manual intervention?",
+        [
+            "Communication",
+            "Control",
+            "Data processing",
+            "Automation"
+        ],
+        3,
+        "Automation involves executing tasks faster and more accurately without requiring human manual intervention."
+    ],
+
+    [
+        "Which software function involves accessing, aggregating, manipulating, analyzing, storing, or sharing information?",
+        [
+            "Control",
+            "Data processing",
+            "Automation",
+            "Communication"
+        ],
+        1,
+        "Data processing involves working with information through activities such as accessing, manipulating, analyzing, storing, and sharing data."
+    ],
+
+    [
+        "Sending emails and instant messages are examples of which software function?",
+        [
+            "Automation",
+            "Control",
+            "Communication",
+            "Data processing"
+        ],
+        2,
+        "Communication software facilitates interaction between users or computer systems."
+    ],
+
+    [
+        "Which software function manages and optimizes hardware operations?",
+        [
+            "Control",
+            "Communication",
+            "Automation",
+            "Documentation"
+        ],
+        0,
+        "Control involves managing and optimizing hardware operations."
+    ],
+
+    [
+        "Which of the following is an example of software used for data processing?",
+        [
+            "Computer keyboard",
+            "Computer monitor",
+            "Power supply unit",
+            "Spreadsheet application"
+        ],
+        3,
+        "Spreadsheet applications are used to access, manipulate, analyze, and store data."
+    ],
+
+    [
+        "According to the lecture, software mediates what?",
+        [
+            "Only physical computer repairs",
+            "All digital interactions and operations",
+            "Only the production of computer hardware",
+            "Only offline business transactions"
+        ],
+        1,
+        "Software mediates digital interactions and operations, making it essential to modern technology."
+    ],
+
+    [
+        "Which of the following describes the role of software in document security?",
+        [
+            "It physically prints every document",
+            "It replaces all written communication",
+            "It validates, authenticates, and secures written documents",
+            "It prevents documents from being stored"
+        ],
+        2,
+        "Software can validate, authenticate, and secure written documents."
+    ],
+
+    [
+        "How does software contribute to healthcare?",
+        [
+            "It monitors patients' health in and out of clinical settings",
+            "It completely eliminates the need for healthcare professionals",
+            "It manufactures all hospital equipment",
+            "It prevents patients from accessing medical information"
+        ],
+        0,
+        "Software supports healthcare by monitoring patients' health both inside and outside clinical settings."
+    ],
+
+    [
+        "Which technology application relies on software for navigation and air traffic control?",
+        [
+            "Word processing",
+            "Photo editing",
+            "Music production",
+            "Satellite systems"
+        ],
+        3,
+        "Software facilitates navigation and air traffic control through satellite systems."
+    ],
+
+    [
+        "How does software contribute to industrial operations?",
+        [
+            "By replacing every industrial machine",
+            "By automating industrial processes",
+            "By preventing machines from communicating",
+            "By eliminating the need for data"
+        ],
+        1,
+        "Software automates industrial processes, helping organizations manage and optimize operations."
+    ],
+
+    [
+        "Which of the following is identified as a major software project difficulty?",
+        [
+            "Unlimited resources",
+            "Guaranteed project success",
+            "Delays, cost overruns, and cancellations",
+            "Absence of technological challenges"
+        ],
+        2,
+        "Software projects can experience delays, cost overruns, and cancellations."
+    ],
+
+    [
+        "Which of the following is a major concern associated with unreliable software?",
+        [
+            "Insecure code and platforms",
+            "Unlimited processing speed",
+            "Automatic project completion",
+            "Guaranteed data protection"
+        ],
+        0,
+        "Unreliable software may contain insecure code and platforms, creating risks for users and organizations."
+    ],
+
+    [
+        "Which of the following is identified as a challenge in software development?",
+        [
+            "Unlimited scalability",
+            "Guaranteed reusability",
+            "Perfect responsiveness",
+            "Complexity, scalability, reusability, and speed"
+        ],
+        3,
+        "The lecture identifies complexity, scalability, reusability, and speed as important software project challenges."
+    ],
+
+    [
+        "According to the lecture, what proportion of major weapons development programs encounter software problems?",
+        [
+            "2 out of every 10",
+            "7 out of every 10",
+            "5 out of every 10",
+            "9 out of every 10"
+        ],
+        1,
+        "The lecture states that 7 out of every 10 major weapons development programs encounter software problems."
+    ],
+
+    [
+        "Which of the following is identified as a cause of software unreliability?",
+        [
+            "Effective project planning",
+            "Proper stakeholder engagement",
+            "Poor software design",
+            "Adequate testing"
+        ],
+        2,
+        "Poor software design is one of the causes of software unreliability identified in the lecture."
+    ],
+
+    [
+        "Which testing-related problem can cause software unreliability?",
+        [
+            "Insufficient or deficient testing",
+            "Continuous quality improvement",
+            "Effective test planning",
+            "Complete software documentation"
+        ],
+        0,
+        "Insufficient or deficient testing allows defects and problems to remain undiscovered."
+    ],
+
+    [
+        "A program produces incorrect results because a developer implemented an expression incorrectly. What is the likely cause?",
+        [
+            "External factors",
+            "Poor stakeholder engagement",
+            "Resource constraints",
+            "Coding errors"
+        ],
+        3,
+        "Coding errors occur when developers incorrectly implement instructions or program logic."
+    ],
+
+    [
+        "What does software incompatibility mean?",
+        [
+            "Software has too many documentation files",
+            "Software cannot work or interact properly with another system or component",
+            "Software has been successfully tested",
+            "Software has sufficient computational resources"
+        ],
+        1,
+        "Incompatibility occurs when software components or systems cannot work or interact properly together."
+    ],
+
+    [
+        "Which of the following is another cause of software unreliability identified in the lecture?",
+        [
+            "Good leadership",
+            "Clear requirements",
+            "Security vulnerabilities",
+            "Effective communication"
+        ],
+        2,
+        "Security vulnerabilities expose software to threats and attacks, making it unreliable or unsafe."
+    ],
+
+    [
+        "What are resource constraints in the context of software unreliability?",
+        [
+            "Insufficient computational resources needed for software operation",
+            "Too many software developers",
+            "Excessive project documentation",
+            "Too many stakeholder meetings"
+        ],
+        0,
+        "Resource constraints refer to insufficient computational resources required for software to operate effectively."
+    ],
+
+    [
+        "Which of the following is a cause of software project failure related to requirements?",
+        [
+            "Effective testing",
+            "Strong leadership",
+            "Proper resource allocation",
+            "Poor requirement management"
+        ],
+        3,
+        "Poor requirement management can lead to unclear requirements and uncontrolled scope creep."
+    ],
+
+    [
+        "What is scope creep in software project management?",
+        [
+            "Reducing project features before development",
+            "Uncontrolled addition of requirements or features beyond the agreed project scope",
+            "Completing a project before its deadline",
+            "Improving the quality of software documentation"
+        ],
+        1,
+        "Scope creep occurs when additional requirements or features are introduced without proper control."
+    ],
+
+    [
+        "Which software project failure cause involves problems with timing and resource allocation?",
+        [
+            "External factors",
+            "Technical challenges",
+            "Inadequate project planning",
+            "Poor software design"
+        ],
+        2,
+        "Inadequate project planning involves problems with scheduling, timing, and resource allocation."
+    ],
+
+    [
+        "Which project failure cause is associated with ineffective decision-making and direction?",
+        [
+            "Ineffective leadership and management",
+            "Security vulnerabilities",
+            "Coding errors",
+            "Software incompatibility"
+        ],
+        0,
+        "Ineffective leadership and management can negatively affect project direction, coordination, and success."
+    ],
+
+    [
+        "Which of the following is an example of a technical challenge in software project development?",
+        [
+            "Changing market conditions",
+            "Poor communication with stakeholders",
+            "Unclear project requirements",
+            "Problems involving technologies and materials"
+        ],
+        3,
+        "Technical challenges include difficulties involving technologies and materials required for the project."
+    ],
+
+    [
+        "Which of the following is an example of insufficient resources in a software project?",
+        [
+            "Clear project objectives",
+            "Lack of enough materials and time",
+            "Effective communication",
+            "Proper stakeholder involvement"
+        ],
+        1,
+        "Insufficient resources involve a lack of necessary materials, time, or other resources."
+    ],
+
+    [
+        "Poor project communication is associated with which cause of software project failure?",
+        [
+            "Technical challenges",
+            "External factors",
+            "Poor stakeholder engagement",
+            "Coding errors"
+        ],
+        2,
+        "Poor stakeholder engagement includes poor project communication and inadequate involvement of stakeholders."
+    ],
+
+    [
+        "Which of the following is an example of an external factor that can cause software project failure?",
+        [
+            "Market changes and shifting business priorities",
+            "Incorrect variable declaration",
+            "Poor software documentation",
+            "Insufficient unit testing"
+        ],
+        0,
+        "External factors include changes in the market and shifting business priorities that affect the project."
+    ],
+
+    [
+        "Which statement best defines software engineering?",
+        [
+            "The process of purchasing computer hardware",
+            "The process of writing code without planning",
+            "The study of computer networks only",
+            "The systematic application of engineering principles, methods, and tools to software development and management"
+        ],
+        3,
+        "Software engineering systematically applies engineering principles, methods, and tools to software design, development, testing, deployment, maintenance, and management."
+    ],
+
+    [
+        "According to the lecture, which of the following activities is included in software engineering?",
+        [
+            "Only writing program code",
+            "Design, development, testing, deployment, maintenance, and management",
+            "Only purchasing and installing computers",
+            "Only creating graphical user interfaces"
+        ],
+        1,
+        "Software engineering covers the entire software process, from design and development to testing, deployment, maintenance, and management."
+    ],
+
+    [
+        "According to the lecture, what approach is applied to the development, operation, and maintenance of software?",
+        [
+            "Random, informal, and unplanned",
+            "Creative, intuitive, and unmeasured",
+            "Systematic, disciplined, and quantifiable",
+            "Unstructured, manual, and unpredictable"
+        ],
+        2,
+        "Software engineering applies a systematic, disciplined, and quantifiable approach to software development, operation, and maintenance."
+    ],
+
+    [
+        "What is the main goal of software engineering?",
+        [
+            "To produce reliable, efficient, scalable, and maintainable software that meets user requirements",
+            "To produce software without considering user needs",
+            "To eliminate the need for software testing",
+            "To focus only on writing code as quickly as possible"
+        ],
+        0,
+        "Software engineering aims to produce reliable, efficient, scalable, and maintainable software that meets user requirements."
+    ],
+
+    [
+        "Which constraints must software engineering consider when producing software?",
+        [
+            "Only programming language constraints",
+            "Only hardware limitations",
+            "Only user preferences",
+            "Time, budget, and resource constraints"
+        ],
+        3,
+        "Software engineering must deliver software within time, budget, and resource constraints."
+    ],
+
+    [
+        "Which of the following is a case study area mentioned in the Week 1 lecture?",
+        [
+            "Online shopping advertisements",
+            "Flight control and avionics software",
+            "Social media entertainment",
+            "Computer game development"
+        ],
+        1,
+        "Flight control and avionics software is one of the case study areas presented in the lecture."
+    ],
+
+    [
+        "Which medical device is used as a case study in the lecture?",
+        [
+            "Digital camera",
+            "Satellite navigation system",
+            "Insulin pump",
+            "Computer printer"
+        ],
+        2,
+        "The lecture uses insulin pump control software as a case study to illustrate the importance of software."
+    ],
+
+    [
+        "Why is software engineering particularly important in systems such as flight control and insulin pump software?",
+        [
+            "Because software failures in such systems can have serious real-world consequences",
+            "Because these systems do not require testing",
+            "Because they only perform simple calculations",
+            "Because software is not involved in their operation"
+        ],
+        0,
+        "Flight control and insulin pump systems depend on reliable software because failures can have serious consequences."
+    ]
+
+
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

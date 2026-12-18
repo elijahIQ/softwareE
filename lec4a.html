@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+  [
+    "What are software design principles?",
+    [
+      "Rules used only for writing programming languages",
+      "Guidelines for building robust, maintainable, and efficient systems",
+      "Instructions for installing computer hardware",
+      "Methods used only for software testing"
+    ],
+    1,
+    "Software design principles are guidelines that help developers build robust, maintainable, and efficient software systems."
+  ],
+  [
+    "Which of the following is NOT an importance of software design principles?",
+    [
+      "Improving code readability",
+      "Encouraging code reuse",
+      "Enhancing scalability",
+      "Increasing unnecessary code complexity"
+    ],
+    3,
+    "Software design principles promote readability, reuse, scalability, maintainability, and modularity rather than unnecessary complexity."
+  ],
+  [
+    "Who introduced the SOLID principles?",
+    [
+      "Dennis Ritchie",
+      "Robert C. Martin",
+      "James Gosling",
+      "Tim Berners-Lee"
+    ],
+    1,
+    "The SOLID principles were introduced by Robert C. Martin to guide object-oriented software design."
+  ],
+  [
+    "What does the SOLID acronym represent?",
+    [
+      "Five core principles for object-oriented design",
+      "Five programming languages",
+      "Five software testing methods",
+      "Five database management techniques"
+    ],
+    0,
+    "SOLID is an acronym representing five principles that guide object-oriented software design."
+  ],
+  [
+    "What does SRP stand for?",
+    [
+      "Software Reusability Principle",
+      "Single Responsibility Principle",
+      "Systematic Responsibility Process",
+      "Software Relationship Pattern"
+    ],
+    1,
+    "SRP stands for Single Responsibility Principle."
+  ],
+  [
+    "What does the Single Responsibility Principle state?",
+    [
+      "A class should have multiple unrelated responsibilities",
+      "A class should have one and only one reason to change",
+      "Every class must contain one method",
+      "A class should depend on every other class"
+    ],
+    1,
+    "SRP states that a class should have one responsibility and therefore one reason to change."
+  ],
+  [
+    "Which of the following best describes a responsibility in SRP?",
+    [
+      "The number of developers assigned to a class",
+      "A specific functionality or role fulfilled by a class",
+      "The amount of memory used by a class",
+      "The number of programming languages used"
+    ],
+    1,
+    "A responsibility refers to a specific functionality or role that a class performs."
+  ],
+  [
+    "What is a possible consequence of a class having multiple responsibilities?",
+    [
+      "Changes in one responsibility may unintentionally affect others",
+      "The class becomes impossible to execute",
+      "The application automatically becomes faster",
+      "The class no longer needs testing"
+    ],
+    0,
+    "When a class has multiple responsibilities, a change in one area can affect another and introduce bugs."
+  ],
+  [
+    "Which of the following is a benefit of applying SRP?",
+    [
+      "Increased coupling",
+      "More complicated unit testing",
+      "Improved maintainability",
+      "Reduced code reuse"
+    ],
+    2,
+    "SRP improves maintainability because each class has a focused responsibility that is easier to understand and modify."
+  ],
+  [
+    "How does SRP simplify software testing?",
+    [
+      "It eliminates all unit tests",
+      "It makes tests simpler and more precise because classes have a single focus",
+      "It requires testing the entire application for every change",
+      "It prevents developers from writing test cases"
+    ],
+    1,
+    "A class with a single responsibility is easier to test because its behaviour is more focused."
+  ],
+  [
+    "Which strategy helps developers apply SRP?",
+    [
+      "Combining all functionality into one large class",
+      "Splitting large multifunctional classes into smaller focused classes",
+      "Removing all interfaces",
+      "Avoiding helper classes"
+    ],
+    1,
+    "SRP can be applied by separating different responsibilities into smaller, focused classes."
+  ],
+  [
+    "What is over-segmentation in the context of SRP?",
+    [
+      "Combining unrelated responsibilities",
+      "Breaking responsibilities into excessively many classes",
+      "Removing unnecessary classes",
+      "Using one class for one responsibility"
+    ],
+    1,
+    "Over-segmentation happens when responsibilities are divided too much, resulting in an overwhelming number of classes."
+  ],
+  [
+    "What is one challenge of defining responsibilities under SRP?",
+    [
+      "Responsibilities are always identical",
+      "Determining a single responsibility can be subjective and context-dependent",
+      "Classes cannot have methods",
+      "Responsibilities cannot be changed"
+    ],
+    1,
+    "What constitutes a single responsibility may depend on the system's context and design decisions."
+  ],
+  [
+    "How does SRP support independent teamwork?",
+    [
+      "It forces every developer to work on the same class",
+      "It allows developers or teams to work on separate modules with distinct responsibilities",
+      "It prevents teams from sharing code",
+      "It removes the need for project coordination"
+    ],
+    1,
+    "SRP allows teams to work independently on different modules without overlapping responsibilities."
+  ],
+  [
+    "What does OCP stand for?",
+    [
+      "Object Creation Principle",
+      "Open/Closed Principle",
+      "Operational Code Process",
+      "Object Communication Pattern"
+    ],
+    1,
+    "OCP stands for Open/Closed Principle."
+  ],
+  [
+    "What does the Open/Closed Principle state?",
+    [
+      "Software entities should be open for modification and closed for extension",
+      "Software entities should be open for extension but closed for modification",
+      "All software classes should be closed permanently",
+      "Every new feature must rewrite existing source code"
+    ],
+    1,
+    "OCP states that software entities should allow new functionality through extension without modifying existing source code."
+  ],
+  [
+    "What does 'open for extension' mean in OCP?",
+    [
+      "Existing code must be deleted",
+      "New features or behaviours can be added to a software entity",
+      "Every class must be rewritten",
+      "The application must be open source"
+    ],
+    1,
+    "Open for extension means developers can add new features or behaviours to an existing software design."
+  ],
+  [
+    "What does 'closed for modification' mean in OCP?",
+    [
+      "Existing functionality should not need alteration when new functionality is added",
+      "No new features can ever be introduced",
+      "All source code must be hidden",
+      "Developers cannot maintain software"
+    ],
+    0,
+    "Closed for modification means existing source code should remain unchanged when new functionality is introduced."
+  ],
+  [
+    "Which is a major benefit of OCP?",
+    [
+      "It increases the risk of breaking existing functionality",
+      "It preserves existing functionality when new features are introduced",
+      "It prevents software from evolving",
+      "It removes the need for testing"
+    ],
+    1,
+    "OCP reduces the risk of breaking existing functionality when new features are added."
+  ],
+  [
+    "Which design patterns can help implement OCP?",
+    [
+      "Strategy, Template Method, and Decorator",
+      "Singleton, Adapter, and Proxy only",
+      "Observer, Command, and Composite only",
+      "MVC, Microservices, and Layered Architecture"
+    ],
+    0,
+    "The lecture identifies Strategy, Template Method, and Decorator as patterns that can support OCP."
+  ],
+  [
+    "What is over-engineering in the context of OCP?",
+    [
+      "Writing no code",
+      "Creating unnecessarily complex abstractions for future extensions",
+      "Removing all software features",
+      "Testing every class independently"
+    ],
+    1,
+    "Over-engineering occurs when developers create complex abstractions for extensions that may never be needed."
+  ],
+  [
+    "What is one challenge when applying OCP?",
+    [
+      "Predicting which parts of a system will require extension in the future",
+      "The inability to write classes",
+      "The inability to use interfaces",
+      "The elimination of all software changes"
+    ],
+    0,
+    "It can be difficult to predict future changes, which may result in misplaced design efforts."
+  ],
+  [
+    "What does LSP stand for?",
+    [
+      "Logical Software Process",
+      "Liskov Substitution Principle",
+      "Layered System Programming",
+      "Low-level Software Principle"
+    ],
+    1,
+    "LSP stands for Liskov Substitution Principle."
+  ],
+  [
+    "What is the main idea behind LSP?",
+    [
+      "Subclasses must be able to replace their base classes without changing program correctness",
+      "Subclasses must always contain more methods than base classes",
+      "Every class must inherit from multiple classes",
+      "Base classes should depend on their subclasses"
+    ],
+    0,
+    "LSP requires subtypes to be substitutable for their base types without introducing errors or unexpected behaviour."
+  ],
+  [
+    "What should a subclass do according to LSP?",
+    [
+      "Break the behaviour of its base class",
+      "Extend the functionality of its base class without violating its expected behaviour",
+      "Remove all inherited methods",
+      "Change every method's expected result"
+    ],
+    1,
+    "A subclass should extend a base class while preserving the behaviour expected by users of the base class."
+  ],
+  [
+    "Which of the following is part of the contracts that subclasses should honour under LSP?",
+    [
+      "Preconditions, postconditions, and invariants",
+      "Budgets, deadlines, and salaries",
+      "Databases, servers, and networks",
+      "Interfaces, browsers, and operating systems"
+    ],
+    0,
+    "LSP requires subclasses to respect the preconditions, postconditions, and invariants established by the base class."
+  ],
+  [
+    "What is subtype polymorphism?",
+    [
+      "Using unrelated classes in the same database",
+      "Allowing subclasses to replace base classes in polymorphic calls",
+      "Preventing inheritance in object-oriented programming",
+      "Creating multiple instances of one class"
+    ],
+    1,
+    "Subtype polymorphism allows a subclass to be used wherever its base class is expected."
+  ],
+  [
+    "Which is a benefit of LSP?",
+    [
+      "Reduced code reusability",
+      "Increased unexpected behaviour",
+      "Improved code reusability and robustness",
+      "Elimination of polymorphism"
+    ],
+    2,
+    "LSP supports reusable, maintainable, flexible, and robust software by preserving expected behaviour."
+  ],
+  [
+    "Which situation can lead to an LSP violation?",
+    [
+      "A subclass honours the behaviour of its base class",
+      "A subclass overrides a method but fails to uphold the base class's contract",
+      "A subclass is used correctly in a polymorphic call",
+      "A base class defines clear behavioural expectations"
+    ],
+    1,
+    "A subclass violates LSP when it breaks the preconditions, postconditions, or invariants expected by the base class."
+  ],
+  [
+    "What does ISP stand for?",
+    [
+      "Interface Segregation Principle",
+      "Internal Software Process",
+      "Interface Structure Pattern",
+      "Integrated System Principle"
+    ],
+    0,
+    "ISP stands for Interface Segregation Principle."
+  ],
+  [
+    "What does the Interface Segregation Principle state?",
+    [
+      "A class should implement every available interface",
+      "A class should not be forced to implement interfaces it does not use",
+      "All interfaces must contain the same methods",
+      "Interfaces should be avoided in software design"
+    ],
+    1,
+    "ISP states that classes should not be forced to depend on or implement methods they do not need."
+  ],
+  [
+    "What is the main purpose of ISP?",
+    [
+      "To create bloated classes",
+      "To prevent bloated interfaces and promote focused design",
+      "To increase dependency between classes",
+      "To remove all class methods"
+    ],
+    1,
+    "ISP promotes smaller, focused interfaces and prevents classes from implementing unnecessary functionality."
+  ],
+  [
+    "A large Printer interface contains printing, scanning, and faxing methods. How can ISP be applied?",
+    [
+      "Combine all methods into one large class",
+      "Split the interface into smaller printing, scanning, and faxing interfaces",
+      "Remove the printing method",
+      "Force every printer to implement all methods"
+    ],
+    1,
+    "The lecture's example recommends splitting a monolithic Printer interface into smaller interfaces for scanning, printing, and faxing."
+  ],
+  [
+    "What does DIP stand for?",
+    [
+      "Data Integration Principle",
+      "Dependency Inversion Principle",
+      "Design Implementation Pattern",
+      "Direct Inheritance Principle"
+    ],
+    1,
+    "DIP stands for Dependency Inversion Principle."
+  ],
+  [
+    "What does the Dependency Inversion Principle state?",
+    [
+      "High-level modules should depend directly on low-level modules",
+      "High-level and low-level modules should both depend on abstractions",
+      "All modules should depend on concrete classes",
+      "Low-level modules should control every high-level module"
+    ],
+    1,
+    "DIP states that high-level and low-level modules should depend on abstractions rather than directly depending on each other."
+  ],
+  [
+    "What is the main benefit of DIP?",
+    [
+      "It increases tight coupling",
+      "It reduces dependency and tight coupling between components",
+      "It eliminates the need for interfaces",
+      "It prevents modules from communicating"
+    ],
+    1,
+    "DIP reduces tight coupling and makes components easier to maintain and replace."
+  ],
+  [
+    "Which technique is given as an example of applying DIP?",
+    [
+      "Dependency injection",
+      "Manual code duplication",
+      "Hard-coded dependencies",
+      "Direct database access from every class"
+    ],
+    0,
+    "Dependency injection can be used to decouple classes by supplying their dependencies rather than hard-coding them."
+  ],
+  [
+    "What are design patterns?",
+    [
+      "Programming languages used to build applications",
+      "Reusable solutions to commonly occurring software design problems",
+      "Rules for purchasing computer hardware",
+      "Methods used only for debugging"
+    ],
+    1,
+    "Design patterns provide general, repeatable solutions to common problems in software design."
+  ],
+  [
+    "Which category of design patterns focuses on object creation?",
+    [
+      "Structural",
+      "Behavioural",
+      "Creational",
+      "Architectural"
+    ],
+    2,
+    "Creational patterns deal with object creation and instantiation logic."
+  ],
+  [
+    "Which category of design patterns organizes relationships between objects?",
+    [
+      "Creational",
+      "Structural",
+      "Behavioural",
+      "Procedural"
+    ],
+    1,
+    "Structural patterns simplify and organize relationships between entities or objects."
+  ],
+  [
+    "Which category of design patterns manages object collaboration and responsibilities?",
+    [
+      "Creational",
+      "Structural",
+      "Behavioural",
+      "Database"
+    ],
+    2,
+    "Behavioural patterns define how objects interact and how responsibilities are distributed."
+  ],
+  [
+    "Which creational pattern ensures that a class has only one instance?",
+    [
+      "Adapter",
+      "Singleton",
+      "Observer",
+      "Composite"
+    ],
+    1,
+    "The Singleton pattern ensures that a class has only one instance, such as a configuration manager."
+  ],
+  [
+    "Which design pattern provides an interface for creating objects?",
+    [
+      "Factory Method",
+      "Proxy",
+      "Command",
+      "Observer"
+    ],
+    0,
+    "Factory Method provides an interface for creating objects, such as different vehicle types."
+  ],
+  [
+    "Which creational pattern constructs complex objects step by step?",
+    [
+      "Strategy",
+      "Builder",
+      "Adapter",
+      "Proxy"
+    ],
+    1,
+    "The Builder pattern constructs complex objects through a step-by-step process."
+  ],
+  [
+    "Which structural pattern converts one interface into another expected by a client?",
+    [
+      "Observer",
+      "Adapter",
+      "Singleton",
+      "Command"
+    ],
+    1,
+    "The Adapter pattern allows incompatible interfaces to work together by converting one interface into another."
+  ],
+  [
+    "Which structural pattern treats a group of objects as a single entity?",
+    [
+      "Composite",
+      "Builder",
+      "Strategy",
+      "Factory Method"
+    ],
+    0,
+    "The Composite pattern allows individual objects and groups of objects to be treated uniformly, as in a file system."
+  ],
+  [
+    "Which structural pattern controls access to another object?",
+    [
+      "Observer",
+      "Proxy",
+      "Command",
+      "Singleton"
+    ],
+    1,
+    "The Proxy pattern controls access to an object, such as a remote proxy for database connections."
+  ],
+  [
+    "Which behavioural pattern notifies dependent objects when an object's state changes?",
+    [
+      "Adapter",
+      "Observer",
+      "Builder",
+      "Composite"
+    ],
+    1,
+    "The Observer pattern notifies dependent objects about state changes, similar to event listeners."
+  ],
+  [
+    "Which behavioural pattern defines a family of interchangeable algorithms?",
+    [
+      "Strategy",
+      "Singleton",
+      "Proxy",
+      "Factory Method"
+    ],
+    0,
+    "The Strategy pattern defines a family of algorithms and allows one to be selected, such as different sorting strategies."
+  ],
+  [
+    "Which behavioural pattern encapsulates requests as objects?",
+    [
+      "Composite",
+      "Command",
+      "Adapter",
+      "Builder"
+    ],
+    1,
+    "The Command pattern encapsulates requests as objects, making operations such as undo functionality possible."
+  ],
+  [
+    "What does MVC stand for?",
+    [
+      "Model-View-Controller",
+      "Module-Version-Control",
+      "Main-Variable-Command",
+      "Management-View-Component"
+    ],
+    0,
+    "MVC stands for Model-View-Controller, an architectural style that separates application logic, user interface, and control logic."
+  ],
+  [
+    "What is a major benefit of MVC architecture?",
+    [
+      "It combines all application responsibilities into one component",
+      "It promotes separation of concerns and simplifies testing and maintenance",
+      "It prevents applications from using databases",
+      "It eliminates the need for controllers"
+    ],
+    1,
+    "MVC separates application responsibilities, making software easier to test and maintain."
+  ],
+  [
+    "Which of the following is an example of a web application framework associated with MVC in the lecture?",
+    [
+      "Django or Ruby on Rails",
+      "Microsoft Excel",
+      "Adobe Photoshop",
+      "Windows Media Player"
+    ],
+    0,
+    "The lecture gives web applications built with Django and Ruby on Rails as examples of MVC."
+  ],
+  [
+    "What is Microservices Architecture?",
+    [
+      "A single large application that cannot be divided",
+      "A collection of loosely coupled, independently deployable services",
+      "A database design pattern",
+      "An architecture where all services must be deployed together"
+    ],
+    1,
+    "Microservices architecture organizes an application into loosely coupled services that can be deployed independently."
+  ],
+  [
+    "Which is a benefit of Microservices Architecture?",
+    [
+      "Reduced flexibility",
+      "Scalability and faster development cycles",
+      "Mandatory deployment of every service together",
+      "Elimination of communication between services"
+    ],
+    1,
+    "Microservices support scalability and flexibility and can enable faster development cycles."
+  ],
+  [
+    "Which is a challenge of Microservices Architecture?",
+    [
+      "It cannot support independent deployment",
+      "Complex deployment and communication",
+      "It prevents scalability",
+      "It requires only one service"
+    ],
+    1,
+    "Managing deployment and communication between independently operating services can be complex."
+  ],
+  [
+    "Which company is given as an example of a highly scalable Microservices system?",
+    [
+      "Netflix",
+      "Microsoft Paint",
+      "Notepad",
+      "Calculator"
+    ],
+    0,
+    "The lecture identifies Netflix as an example of a highly scalable system using Microservices Architecture."
+  ],
+  [
+    "What is Layered Architecture?",
+    [
+      "An architecture that organizes software into layers such as presentation, business, and data access",
+      "An architecture that puts all code in one method",
+      "A design pattern that creates one object",
+      "An architecture that prevents communication between components"
+    ],
+    0,
+    "Layered Architecture separates software into distinct layers, including presentation, business logic, and data access."
+  ],
+  [
+    "Which is a benefit of Layered Architecture?",
+    [
+      "It makes every component dependent on one large class",
+      "It promotes modularity and maintainability",
+      "It prevents individual layers from being upgraded",
+      "It eliminates the need for application logic"
+    ],
+    1,
+    "Layered Architecture supports modularity and maintainability and makes it easier to replace or upgrade layers."
+  ],
+  [
+    "What is a challenge of Layered Architecture?",
+    [
+      "It cannot organize application components",
+      "Performance overhead in tightly coupled layers",
+      "It prevents the use of databases",
+      "It eliminates modularity"
+    ],
+    1,
+    "The lecture identifies performance overhead in tightly coupled layers as a challenge of Layered Architecture."
+  ],
+  [
+    "Which type of system is given as an example of Layered Architecture?",
+    [
+      "Banking systems",
+      "Simple text files",
+      "Standalone calculators only",
+      "Music playlists"
+    ],
+    0,
+    "Banking systems are given as an example of Layered Architecture."
+  ],
+  [
+    "Which statement best summarizes the relationship between SOLID principles, design patterns, and architectural styles?",
+    [
+      "They are all programming languages",
+      "SOLID principles guide robust design, patterns provide reusable solutions, and architectural styles enhance modularity and scalability",
+      "They are only useful for small applications",
+      "They eliminate the need for software maintenance"
+    ],
+    1,
+    "The lecture summarizes SOLID as guiding robust design, design patterns as reusable solutions, and architectural styles as improving modularity and scalability."
+  ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>CS exams</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+
+  [
+    "Linking requirements to design, implementation and test cases is called:",
+    [
+      "Validation",
+      "Version control",
+      "Change control",
+      "Traceability"
+    ],
+    3,
+    "Traceability is the correct answer."
+  ],
+  [
+    "Which of the following is a behavioural design pattern?",
+    [
+      "Observer",
+      "Builder",
+      "Singleton",
+      "Adapter"
+    ],
+    0,
+    "Observer is the correct answer."
+  ],
+  [
+    "Which set of patterns does the lecture associate with applying the Open/Closed Principle?",
+    [
+      "Adapter, Composite, Proxy",
+      "Observer, Command, Singleton",
+      "Strategy, Template Method, Decorator",
+      "Singleton, Factory Method, Builder"
+    ],
+    2,
+    "Strategy, Template Method, Decorator is the correct answer."
+  ],
+  [
+    "Which pair correctly classifies SQA methods?",
+    [
+      "Inspections and walkthroughs are preventive; testing and reviews are detective",
+      "All four are detective methods",
+      "Inspections and testing are preventive; walkthroughs and reviews are detective",
+      "Testing and walkthroughs are preventive; inspections and reviews are detective"
+    ],
+    0,
+    "Inspections and walkthroughs are preventive; testing and reviews are detective is the correct answer."
+  ],
+  [
+    "A team uses a repeatable process, measures outcomes and tests releases against agreed requirements. Which aspect most distinguishes this practice from informal coding?",
+    [
+      "Absence of any need for professional judgement",
+      "Systematic, disciplined and quantifiable engineering",
+      "Completion of implementation before considering requirements",
+      "Reliance on programming language syntax"
+    ],
+    1,
+    "Systematic, disciplined and quantifiable engineering is the correct answer."
+  ],
+  [
+    "A sponsor adds features outside the agreed system boundary. Which requirements engineering objective is primarily threatened?",
+    [
+      "Data processing efficiency",
+      "Selection of a programming language",
+      "Scope management",
+      "Validation of completed source code"
+    ],
+    2,
+    "Scope management is the correct answer."
+  ],
+  [
+    "Which is the correct order of steps in an inspection?",
+    [
+      "Planning, Preparation, Inspection Meeting, Reporting Results, Follow-up",
+      "Inspection Meeting, Planning, Preparation, Reporting Results, Follow-up",
+      "Preparation, Planning, Inspection Meeting, Reporting Results, Follow-up",
+      "Planning, Inspection Meeting, Preparation, Follow-up, Reporting Results"
+    ],
+    0,
+    "Planning, Preparation, Inspection Meeting, Reporting Results, Follow-up is the correct answer."
+  ],
+  [
+    "A calculation fails only when a specific valid input is supplied because an expression was incorrectly implemented. Which cause is primary?",
+    [
+      "Poor stakeholder engagement",
+      "Coding errors",
+      "Incompatibility",
+      "Insufficient project resources"
+    ],
+    1,
+    "Coding errors is the correct answer."
+  ],
+  [
+    "Which user story best expresses the requirement \"The system shall generate monthly sales reports\"?",
+    [
+      "As the system, I generate reports every month.",
+      "Monthly reports shall be generated.",
+      "As a developer, I want to write the report module, so that the code is complete.",
+      "As a sales manager, I want to generate monthly sales reports, so that I can track performance against targets."
+    ],
+    3,
+    "As a sales manager, I want to generate monthly sales reports, so that I can track performance against targets. is the correct answer."
+  ],
+  [
+    "A patch fixes an existing fault, and previously working functionality is retested to identify unintended changes. Which method is directly illustrated?",
+    [
+      "Initial requirements validation",
+      "Regression testing",
+      "Prototype evaluation only",
+      "A management review"
+    ],
+    1,
+    "Regression testing is the correct answer."
+  ],
+  [
+    "A sponsor insists that a complex system be completed within a period the team has shown to be technically infeasible. Which problem is indicated?",
+    [
+      "Excessive stakeholder consensus",
+      "Incomplete version history",
+      "Missing functional classification",
+      "Unrealistic expectations"
+    ],
+    3,
+    "Unrealistic expectations is the correct answer."
+  ],
+  [
+    "An industrial application adjusts machine speed in response to sensor input. Which function is most directly illustrated?",
+    [
+      "Control",
+      "Documentation",
+      "Data processing",
+      "Communication"
+    ],
+    0,
+    "Control is the correct answer."
+  ],
+  [
+    "An online exam system has these features: (1) candidate login, (2) automatic marking of MCQs, (3) optional dark mode, (4) facial-recognition proctoring, excluded from this release. Which classification is most defensible?",
+    [
+      "Login: Could; auto-marking: Must; dark mode: Should; proctoring: Won't",
+      "Login: Should; auto-marking: Could; dark mode: Must; proctoring: Won't",
+      "Login: Must; auto-marking: Should; dark mode: Could; proctoring: Won't",
+      "Login: Must; auto-marking: Won't; dark mode: Could; proctoring: Should"
+    ],
+    2,
+    "Login: Must; auto-marking: Should; dark mode: Could; proctoring: Won't is the correct answer."
+  ],
+  [
+    "A bank's new application carries serious security risks, and the project needs risk analysis and prototyping in every cycle. Which model fits best, and which factor would most increase its cost?",
+    [
+      "V-Model; heavy documentation",
+      "Spiral; the need for skilled risk analysts",
+      "Waterfall; late discovery of issues",
+      "Agile; lack of a defined scope"
+    ],
+    1,
+    "Spiral; the need for skilled risk analysts is the correct answer."
+  ],
+  [
+    "Consider the story \"As a lecturer, I want to upload grades.\" Which element is missing?",
+    [
+      "Benefit",
+      "Acceptance test",
+      "Role",
+      "Feature"
+    ],
+    0,
+    "Benefit is the correct answer."
+  ],
+  [
+    "A QA team runs stress and security tests on a new portal. Which category of requirements is mainly being verified?",
+    [
+      "Certification requirements",
+      "Business rules",
+      "Functional requirements",
+      "Non-functional requirements"
+    ],
+    3,
+    "Non-functional requirements is the correct answer."
+  ],
+  [
+    "Which statement resolves the apparent tension between early testing and late test execution in the V-Model slides?",
+    [
+      "Test planning is postponed until the complete system is deployed.",
+      "The model eliminates any distinction between planning and executing tests.",
+      "Testing is planned early, although some execution follows implementation.",
+      "Every system integration test is executed before design starts."
+    ],
+    2,
+    "Testing is planned early, although some execution follows implementation. is the correct answer."
+  ],
+  [
+    "Which category of software acts as a bridge that enables communication between different applications or systems?",
+    [
+      "Middleware",
+      "Application software",
+      "System software",
+      "Utility programs"
+    ],
+    0,
+    "Middleware is the correct answer."
+  ],
+  [
+    "A feature is isolated into a component with a defined interface so changes remain local. Which design idea is illustrated most directly?",
+    [
+      "Deployment automation",
+      "Requirements elicitation",
+      "Version control",
+      "Modularity"
+    ],
+    3,
+    "Modularity is the correct answer."
+  ],
+  [
+    "A small change to a business rule requires extensive effort across many components. Which quality is most directly implicated?",
+    [
+      "Portability",
+      "Reliability",
+      "Functionality",
+      "Maintainability"
+    ],
+    3,
+    "Maintainability is the correct answer."
+  ],
+  [
+    "Which sequence is most defensible when a new request is raised against an approved baseline?",
+    [
+      "Reject every request regardless of feasibility, then omit it from the change history.",
+      "Implement immediately, approve retrospectively, and discard the old baseline.",
+      "Clarify the request, evaluate its impact and priority, approve as appropriate, and update linked records.",
+      "Assign it highest priority, remove its test links, and postpone consultation."
+    ],
+    2,
+    "Clarify the request, evaluate its impact and priority, approve as appropriate, and update linked records. is the correct answer."
+  ],
+  [
+    "Which tool and purpose are correctly paired?",
+    [
+      "SonarQube: static code analysis",
+      "Nginx: automated functional testing",
+      "JIRA: static code analysis",
+      "Selenium: tracking bugs"
+    ],
+    0,
+    "SonarQube: static code analysis is the correct answer."
+  ],
+  [
+    "Which statement best expresses the Single Responsibility Principle?",
+    [
+      "Subtypes must be substitutable for their base types",
+      "A class should be open for extension but closed for modification",
+      "Clients should not be forced to depend on interfaces they do not use",
+      "A class should have one, and only one, reason to change"
+    ],
+    3,
+    "A class should have one, and only one, reason to change is the correct answer."
+  ],
+  [
+    "Which of the following is listed as a cause of software project failure rather than of software unreliability?",
+    [
+      "Poor stakeholder engagement",
+      "Coding errors",
+      "Security vulnerabilities",
+      "Insufficient testing"
+    ],
+    0,
+    "Poor stakeholder engagement is the correct answer."
+  ],
+  [
+    "A design places unrelated functions into one tightly dependent component, causing widespread failures when one function changes. Which root cause is most directly illustrated?",
+    [
+      "Inadequate user engagement",
+      "External market pressures",
+      "Poor software design",
+      "Insufficient computing resources"
+    ],
+    2,
+    "Poor software design is the correct answer."
+  ],
+  [
+    "A product becomes commercially unsuitable after an unforeseen change in market conditions despite meeting its specification. Which failure category is most directly supported?",
+    [
+      "Poor design",
+      "Coding errors",
+      "Scope creep",
+      "External factors"
+    ],
+    3,
+    "External factors is the correct answer."
+  ],
+  [
+    "Under the Liskov Substitution Principle, a subclass must honour the contract of its base class. Which set describes that contract?",
+    [
+      "Classes, objects and interfaces",
+      "Constructors, destructors and getters",
+      "Layers, services and modules",
+      "Preconditions, postconditions and invariants"
+    ],
+    3,
+    "Preconditions, postconditions and invariants is the correct answer."
+  ],
+  [
+    "An air traffic control system needs every design level paired with a matching test level. Midway through, users redefine a core requirement. Which model was chosen, and what is the main challenge?",
+    [
+      "Iterative; resource-intensive repeated cycles",
+      "Waterfall; limited documentation",
+      "V-Model; significant rework, since it depends on stable requirements gathered upfront",
+      "Agile; scope creep because requirements keep changing"
+    ],
+    2,
+    "V-Model; significant rework, since it depends on stable requirements gathered upfront is the correct answer."
+  ],
+  [
+    "A team using the V-Model delivers a system that passes every test level, yet users reject it at acceptance testing because it does not match their expectations. Which V-Model weakness best explains this?",
+    [
+      "It has no early test planning",
+      "It lacks documentation",
+      "Users are involved only at requirements gathering and acceptance testing",
+      "It is costly and time-consuming"
+    ],
+    2,
+    "Users are involved only at requirements gathering and acceptance testing is the correct answer."
+  ],
+  [
+    "A team builds a modular product whose full requirements are unknown at the start. It delivers working components early, refines each in repeated cycles, and isolates defects easily. Which model is this, and which weakness should the team plan for?",
+    [
+      "Iterative; resource-intensive, needing skilled teams and robust planning",
+      "Spiral; expensive for small projects",
+      "Waterfall; inflexibility to change",
+      "V-Model; limited user involvement"
+    ],
+    0,
+    "Iterative; resource-intensive, needing skilled teams and robust planning is the correct answer."
+  ],
+  [
+    "A trained team rigorously examines a software artifact using preparation, a formal meeting and follow-up. Which method best matches the process?",
+    [
+      "Management review of business objectives only",
+      "Informal walkthrough",
+      "Acceptance testing",
+      "Inspection"
+    ],
+    3,
+    "Inspection is the correct answer."
+  ],
+  [
+    "Which trade-off most accurately describes applying OCP?",
+    [
+      "Extra initial design effort may enable safer future extensions.",
+      "All upfront design effort is eliminated by introducing abstractions.",
+      "Future extension always requires rewriting stable code.",
+      "Future requirements can always be predicted accurately."
+    ],
+    0,
+    "Extra initial design effort may enable safer future extensions. is the correct answer."
+  ],
+  [
+    "Which requirements engineering activity evaluates and prioritises requirements for feasibility and relevance?",
+    [
+      "Validation",
+      "Specification",
+      "Analysis",
+      "Elicitation"
+    ],
+    2,
+    "Analysis is the correct answer."
+  ],
+  [
+    "A government agency awards a contract with fixed scope, fixed price and a fixed delivery date, and the vendor plans to use Agile. Which Agile weakness conflicts most directly with this arrangement?",
+    [
+      "Frequent delivery of working software",
+      "Continuous testing throughout the cycle",
+      "A lack of defined scope makes timelines, budgets and deliverables less predictable",
+      "Encouragement of innovation"
+    ],
+    2,
+    "A lack of defined scope makes timelines, budgets and deliverables less predictable is the correct answer."
+  ],
+  [
+    "Consider these requirements: (i) generate monthly sales reports; (ii) respond within 3 seconds to any query; (iii) handle 10,000 concurrent users; (iv) allow an administrator to assign authorization levels. How many are non-functional?",
+    [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    2,
+    "2 is the correct answer."
+  ],
+  [
+    "A manager chooses Waterfall principally to support future maintenance. Which strength most directly supports that objective?",
+    [
+      "Repeated risk-driven prototyping",
+      "Constant reprioritization of requirements",
+      "Elimination of formal deliverables",
+      "Detailed documentation at each phase"
+    ],
+    3,
+    "Detailed documentation at each phase is the correct answer."
+  ],
+  [
+    "Which Waterfall weakness results from testing being conducted only after development?",
+    [
+      "High risk for large projects",
+      "Late discovery of issues",
+      "Potential for waste",
+      "Limited customer involvement after requirements gathering"
+    ],
+    1,
+    "Late discovery of issues is the correct answer."
+  ],
+  [
+    "Which of the following is a correctly formed user story?",
+    [
+      "As a student, I want to register for courses online, so that I avoid long queues.",
+      "As a student, I want a faster registration system.",
+      "The system shall allow students to register for courses.",
+      "Register for courses online as a student."
+    ],
+    0,
+    "As a student, I want to register for courses online, so that I avoid long queues. is the correct answer."
+  ],
+  [
+    "A service processes requests correctly at low load but exhausts memory at ordinary production load. Which cause of unreliability is most directly implicated?",
+    [
+      "External market changes",
+      "Poor project communication",
+      "Resource constraints",
+      "Scope creep"
+    ],
+    2,
+    "Resource constraints is the correct answer."
+  ],
+  [
+    "Which statement is the best measurable rewrite of \"The system should be fast\"?",
+    [
+      "The system shall feel responsive to users",
+      "The system shall respond within 3 seconds for any query",
+      "The system shall be faster than before",
+      "The system shall be very fast"
+    ],
+    1,
+    "The system shall respond within 3 seconds for any query is the correct answer."
+  ],
+  [
+    "What distinguishes the V-Model from the simplified Waterfall approach rather than merely reproducing its linearity?",
+    [
+      "Continuous reprioritization of user stories",
+      "Exclusive emphasis on risk-analysis cycles",
+      "Absence of documentation and phase deliverables",
+      "Explicit correspondence between development and testing stages"
+    ],
+    3,
+    "Explicit correspondence between development and testing stages is the correct answer."
+  ],
+  [
+    "A framework delegates the creation of different vehicle objects through a creation interface. Which pattern is most directly represented?",
+    [
+      "Factory Method",
+      "Observer",
+      "Builder",
+      "Adapter"
+    ],
+    0,
+    "Factory Method is the correct answer."
+  ],
+  [
+    "A junior employee attends a workshop but lacks authority to approve key decisions on behalf of an absent sponsor. Which challenge is principally illustrated?",
+    [
+      "Insufficient stakeholder involvement",
+      "Poor version control",
+      "Non-functional requirement ambiguity alone",
+      "Excessive prioritization"
+    ],
+    0,
+    "Insufficient stakeholder involvement is the correct answer."
+  ],
+  [
+    "Which of the following is a functional requirement?",
+    [
+      "The system shall be easy to learn",
+      "The system shall support 5,000 concurrent users",
+      "The system shall lock an account after three failed login attempts",
+      "The portal shall be available 99% of the time"
+    ],
+    2,
+    "The system shall lock an account after three failed login attempts is the correct answer."
+  ],
+  [
+    "A startup chooses Agile for a customer-facing app. The team is new to the methodology and has kept documentation minimal. Which Agile weaknesses are most directly exposed?",
+    [
+      "Expense for small projects and the need for risk analysts",
+      "Late discovery of defects and inflexibility to change",
+      "Dependence on a skilled, cohesive team, and difficulty maintaining the software later",
+      "Heavy documentation and rigid phases"
+    ],
+    2,
+    "Dependence on a skilled, cohesive team, and difficulty maintaining the software later is the correct answer."
+  ],
+  [
+    "A project begins implementation before establishing what users need. Which phase relationship in the lecture has been disregarded?",
+    [
+      "Maintenance precedes requirements definition.",
+      "Analysis precedes design and implementation.",
+      "Deployment precedes analysis and planning.",
+      "Testing precedes planning and maintenance."
+    ],
+    1,
+    "Analysis precedes design and implementation. is the correct answer."
+  ],
+  [
+    "A mismatch between a design and its requirements is recognized while planning corresponding tests. Which advantage is demonstrated?",
+    [
+      "Early defect identification and prevention",
+      "Elimination of all subsequent testing",
+      "Reduced need for documentation",
+      "Unrestricted adaptation to changing scope"
+    ],
+    0,
+    "Early defect identification and prevention is the correct answer."
+  ],
+  [
+    "A large banking application uses Spiral because of security uncertainty. Which consideration should still be accounted for?",
+    [
+      "The model makes security assessment unnecessary.",
+      "The project cannot involve users after planning.",
+      "Risk-analysis expertise and process complexity can raise cost.",
+      "The approach requires only one development pass."
+    ],
+    2,
+    "Risk-analysis expertise and process complexity can raise cost. is the correct answer."
+  ],
+  [
+    "Which response most directly addresses two distinct sources of failure: missed user needs and untested failure conditions?",
+    [
+      "Increase coding speed and eliminate reviews.",
+      "Engage stakeholders and strengthen testing.",
+      "Change the business market and freeze all testing.",
+      "Increase CPU capacity and reduce documentation."
+    ],
+    1,
+    "Engage stakeholders and strengthen testing. is the correct answer."
+  ],
+  [
+    "A discount processor delegates calculations to a replaceable policy implementation. New discount policies are added without editing its stable calculation workflow. Which objective is directly satisfied?",
+    [
+      "Extension without modification of existing functionality",
+      "Prohibition of all new subclasses",
+      "Enforcing one instance of each policy",
+      "Forcing every policy to expose all unrelated operations"
+    ],
+    0,
+    "Extension without modification of existing functionality is the correct answer."
+  ],
+  [
+    "A team uses a flowchart to reconcile information from several interviews. What is the principal purpose of this practice?",
+    [
+      "Organize and communicate requirements insights visually.",
+      "Guarantee the implementation is defect-free.",
+      "Eliminate the need to resolve competing demands.",
+      "Replace all stakeholder validation."
+    ],
+    0,
+    "Organize and communicate requirements insights visually. is the correct answer."
+  ],
+  [
+    "Software engineering is described as the application of a ________ approach to the development, operation and maintenance of software.",
+    [
+      "documented, fixed, sequential",
+      "creative, rapid, intuitive",
+      "systematic, disciplined, quantifiable",
+      "informal, flexible, iterative"
+    ],
+    2,
+    "systematic, disciplined, quantifiable is the correct answer."
+  ],
+  [
+    "A news app must provide core functionality immediately, with extra capabilities added as separate planned releases. Which model is explicitly suggested in the lecture question?",
+    [
+      "V-Model",
+      "Incremental",
+      "Waterfall",
+      "Big Bang"
+    ],
+    1,
+    "Incremental is the correct answer."
+  ],
+  [
+    "Requirements remain vague while new features are added without approval. Which combination of problems best explains increasing costs?",
+    [
+      "Ambiguity and uncontrolled scope creep",
+      "Clear scope and accurate documentation",
+      "Strong prioritization and iterative validation",
+      "Traceability and effective stakeholder alignment"
+    ],
+    0,
+    "Ambiguity and uncontrolled scope creep is the correct answer."
+  ],
+  [
+    "Why can assigning separate responsibilities to separate classes simplify unit testing?",
+    [
+      "Each class must now perform every operation of the system.",
+      "Unit testing becomes unnecessary when classes are small.",
+      "Every independent responsibility requires changes to all other classes.",
+      "Each test can focus on a narrower behavior with fewer unrelated dependencies."
+    ],
+    3,
+    "Each test can focus on a narrower behavior with fewer unrelated dependencies. is the correct answer."
+  ],
+  [
+    "At which CMMI maturity level are processes measured and controlled?",
+    [
+      "Quantitatively Managed",
+      "Optimizing",
+      "Defined",
+      "Managed"
+    ],
+    0,
+    "Quantitatively Managed is the correct answer."
+  ],
+  [
+    "A requirement reads: \"The application shall be fast.\" Which correction most directly applies clarity and precision?",
+    [
+      "Classify it as Must-have without specifying its meaning.",
+      "Assign a developer without refining the statement.",
+      "Move the statement from the SRS to a task board unchanged.",
+      "Specify a measurable response-time threshold."
+    ],
+    3,
+    "Specify a measurable response-time threshold. is the correct answer."
+  ],
+  [
+    "A company integrates security checks and automated quality assessment into a continuous delivery pipeline. Which combination of emerging SQA practices is illustrated?",
+    [
+      "Management reviews in place of security integration",
+      "ISO 9001 certification and prohibition of deployment automation",
+      "DevSecOps and continuous quality assurance in CI/CD",
+      "CMMI Initial and manual inspection only"
+    ],
+    2,
+    "DevSecOps and continuous quality assurance in CI/CD is the correct answer."
+  ],
+  [
+    "A team must identify quality characteristics against which to evaluate a software product. Which standard is explicitly associated with that purpose?",
+    [
+      "CMMI maturity level 2",
+      "IEEE 730",
+      "ISO/IEC 25010",
+      "ISO 9001"
+    ],
+    2,
+    "ISO/IEC 25010 is the correct answer."
+  ],
+  [
+    "Which combination correctly matches standards and frameworks to their stated purposes?",
+    [
+      "All three prescribe the same five process maturity levels.",
+      "ISO/IEC 25010 — product quality characteristics; ISO 9001 — quality management; IEEE 730 — SQA plans",
+      "ISO/IEC 25010 — maturity levels; ISO 9001 — SQA plans; IEEE 730 — product characteristics",
+      "ISO/IEC 25010 — SQA plans; ISO 9001 — product metrics; IEEE 730 — maturity levels"
+    ],
+    1,
+    "ISO/IEC 25010 — product quality characteristics; ISO 9001 — quality management; IEEE 730 — SQA plans is the correct answer."
+  ],
+  [
+    "A team has agreed on a feature but must express its behaviour in precise formal documentation. Which activity is central?",
+    [
+      "Management",
+      "Prioritization alone",
+      "Elicitation",
+      "Specification"
+    ],
+    3,
+    "Specification is the correct answer."
+  ],
+  [
+    "A team detects a critical integration issue only after implementation. Which weakness of the simplified Waterfall approach is illustrated?",
+    [
+      "Unpredictable iterative scope",
+      "Excessive customer participation",
+      "Late discovery of defects",
+      "Early test-planning overhead"
+    ],
+    2,
+    "Late discovery of defects is the correct answer."
+  ],
+  [
+    "The team lacks enough developers and time to implement a fixed, well-understood specification. Which cause is best supported by those facts alone?",
+    [
+      "Conflicting stakeholder priorities",
+      "Incompatibility",
+      "Insufficient resources",
+      "Unclear requirements"
+    ],
+    2,
+    "Insufficient resources is the correct answer."
+  ],
+  [
+    "A class validates invoices, stores them and sends notifications. Each responsibility changes for different business reasons. Which principle is most directly implicated?",
+    [
+      "Dependency Inversion Principle",
+      "Open/Closed Principle",
+      "Single Responsibility Principle",
+      "Liskov Substitution Principle"
+    ],
+    2,
+    "Single Responsibility Principle is the correct answer."
+  ],
+  [
+    "Customisable colour themes will be included only if time and budget allow. Under MoSCoW, this is a:",
+    [
+      "Should-have",
+      "Must-have",
+      "Could-have",
+      "Won't-have"
+    ],
+    2,
+    "Could-have is the correct answer."
+  ],
+  [
+    "Which evidence most directly supports the term quantifiable in the lecture definition?",
+    [
+      "A manager's preference for a particular language",
+      "A documented commitment to use good practices",
+      "Measured defect and performance outcomes against stated targets",
+      "A team's informal judgement that the design is elegant"
+    ],
+    2,
+    "Measured defect and performance outcomes against stated targets is the correct answer."
+  ],
+  [
+    "An SQA team needs to maintain a shared record of bugs, assignments and project-related progress. Which listed tool directly supports that purpose?",
+    [
+      "SonarQube",
+      "Selenium",
+      "A code compiler",
+      "JIRA"
+    ],
+    3,
+    "JIRA is the correct answer."
+  ],
+  [
+    "Days before release, a team finds a known security vulnerability, and management wants to ship on schedule. Which action best reflects ethical practice?",
+    [
+      "Ship, since deadlines outrank defects",
+      "Remove the vulnerability from the test report",
+      "Escalate the issue and delay the release, or disclose the risk, until it is addressed",
+      "Ship on time and patch later without informing users"
+    ],
+    2,
+    "Escalate the issue and delay the release, or disclose the risk, until it is addressed is the correct answer."
+  ],
+  [
+    "Why can a V-Model project still discover user-experience problems late?",
+    [
+      "Some defects require an implemented system and actual user interaction.",
+      "The model forbids acceptance testing.",
+      "The model requires all testing to occur before requirements gathering.",
+      "Test planning guarantees all user experience defects are already known."
+    ],
+    0,
+    "Some defects require an implemented system and actual user interaction. is the correct answer."
+  ],
+  [
+    "A project manager labels all 14 features of a release as Must-have. Which evaluation is most accurate?",
+    [
+      "It defeats the purpose of prioritisation and leaves the team without a clear focus",
+      "It is acceptable because stakeholders requested every feature",
+      "It is the recommended way to protect scope",
+      "It guarantees on-time delivery"
+    ],
+    0,
+    "It defeats the purpose of prioritisation and leaves the team without a clear focus is the correct answer."
+  ],
+  [
+    "A feature is important to stakeholders, but the release can proceed with a manual workaround if the feature is delayed. Under MoSCoW, it is a:",
+    [
+      "Should-have",
+      "Could-have",
+      "Must-have",
+      "Won't-have"
+    ],
+    0,
+    "Should-have is the correct answer."
+  ],
+  [
+    "A company has standardized, consistently applied development processes across its projects, but has not yet established quantitative process control. Which CMMI level is most directly represented?",
+    [
+      "Managed",
+      "Quantitatively Managed",
+      "Optimizing",
+      "Defined"
+    ],
+    3,
+    "Defined is the correct answer."
+  ],
+  [
+    "A payroll system has fixed, fully documented requirements and is being built with the Waterfall model. After testing has begun, the client asks for a new tax rule. Which statement best describes the consequence?",
+    [
+      "It causes costly rework because modifying a completed phase is difficult",
+      "It is easily absorbed because Waterfall phases repeat until the product is complete",
+      "It has no impact because testing is independent of requirements",
+      "The project automatically switches to the Spiral model"
+    ],
+    0,
+    "It causes costly rework because modifying a completed phase is difficult is the correct answer."
+  ],
+  [
+    "Which sequence correctly describes one cycle of the Spiral model?",
+    [
+      "Development, Planning, Evaluation, Risk Analysis",
+      "Planning, Risk Analysis, Development, Evaluation",
+      "Risk Analysis, Planning, Evaluation, Development",
+      "Planning, Development, Risk Analysis, Evaluation"
+    ],
+    1,
+    "Planning, Risk Analysis, Development, Evaluation is the correct answer."
+  ],
+  [
+    "Which trade-off is most characteristic of the V-Model?",
+    [
+      "Constant feature reprioritization versus weak initial scope",
+      "Early test planning and structured quality checks versus higher upfront effort and inflexibility",
+      "Formal risk cycles versus the need for specialist analysts",
+      "Low initial effort versus no requirements definition"
+    ],
+    1,
+    "Early test planning and structured quality checks versus higher upfront effort and inflexibility is the correct answer."
+  ],
+  [
+    "In the lecture's simplified Waterfall model, which feature most explains its predictable milestone structure?",
+    [
+      "Repeated refinement of the same components",
+      "Sequential stages with distinct deliverables",
+      "Continuous reprioritization of scope",
+      "Risk-driven selection of each new cycle"
+    ],
+    1,
+    "Sequential stages with distinct deliverables is the correct answer."
+  ],
+  [
+    "Which pairing correctly matches an SQA concern to the phase at which the lecture places it?",
+    [
+      "Design phase — regression testing of maintenance updates",
+      "Requirements phase — validation of specifications",
+      "Maintenance phase — initial requirements specification only",
+      "Implementation phase — user acceptance testing as its sole quality activity"
+    ],
+    1,
+    "Requirements phase — validation of specifications is the correct answer."
+  ],
+  [
+    "A signed requirements document is checked with stakeholders to determine whether it actually reflects their needs. Which activity is central?",
+    [
+      "Elicitation",
+      "Validation",
+      "Implementation",
+      "Version control"
+    ],
+    1,
+    "Validation is the correct answer."
+  ],
+  [
+    "A small, low-risk utility is assigned an elaborate Spiral process. Which disadvantage is most relevant?",
+    [
+      "Its strict linearity prohibits repeated development.",
+      "It prevents early evaluation of alternatives.",
+      "Risk-analysis overhead can be disproportionate to project size.",
+      "The model has no mechanism for managing risk."
+    ],
+    2,
+    "Risk-analysis overhead can be disproportionate to project size. is the correct answer."
+  ],
+  [
+    "An organization establishes basic project management practices but lacks consistent organization-wide standard processes. Which CMMI level is the closest fit?",
+    [
+      "Defined",
+      "Managed",
+      "Optimizing",
+      "Initial"
+    ],
+    1,
+    "Managed is the correct answer."
+  ],
+  [
+    "The marketing team prioritises aesthetics while the IT team prioritises system performance. Which requirements gathering challenge is this?",
+    [
+      "Limited domain understanding",
+      "Conflicting stakeholder priorities",
+      "Unrealistic expectations",
+      "Ambiguity in requirements"
+    ],
+    1,
+    "Conflicting stakeholder priorities is the correct answer."
+  ],
+  [
+    "Which elicitation technique analyses workflows by watching users interact with the current system?",
+    [
+      "Observation",
+      "Workshops",
+      "Prototyping",
+      "Surveys"
+    ],
+    0,
+    "Observation is the correct answer."
+  ],
+  [
+    "A stakeholder group confirms the current interpretation, then reviews revised requirements after new evidence appears. Which best practice is illustrated?",
+    [
+      "Iterative validation",
+      "Static code inspection",
+      "Uncontrolled scope expansion",
+      "One-time elicitation"
+    ],
+    0,
+    "Iterative validation is the correct answer."
+  ],
+  [
+    "A directory contains files and other directories, and a client must treat both a group and an individual item uniformly. Which pattern fits?",
+    [
+      "Observer",
+      "Adapter",
+      "Composite",
+      "Builder"
+    ],
+    2,
+    "Composite is the correct answer."
+  ],
+  [
+    "Representatives of the intended users assess whether the delivered solution is acceptable for their needs. Which testing level is illustrated?",
+    [
+      "Acceptance testing",
+      "Static code analysis",
+      "Unit testing",
+      "Component integration testing alone"
+    ],
+    0,
+    "Acceptance testing is the correct answer."
+  ],
+  [
+    "A platform needs individual business services that can be deployed independently and scaled separately. Which architectural style most directly satisfies these needs?",
+    [
+      "A single layered monolith",
+      "Microservices",
+      "MVC alone",
+      "Composite pattern"
+    ],
+    1,
+    "Microservices is the correct answer."
+  ],
+  [
+    "A hospital appointment system cannot go live without the ability to book appointments. Under MoSCoW, booking is a:",
+    [
+      "Won't-have",
+      "Should-have",
+      "Could-have",
+      "Must-have"
+    ],
+    3,
+    "Must-have is the correct answer."
+  ],
+  [
+    "Every requested feature is labeled essential, leaving the team unable to decide which to deliver first. Which difficulty is illustrated?",
+    [
+      "Version control",
+      "Performance validation",
+      "Requirements prioritization",
+      "Domain modelling"
+    ],
+    2,
+    "Requirements prioritization is the correct answer."
+  ],
+  [
+    "Which design-pattern category is primarily concerned with flexible object instantiation?",
+    [
+      "Architectural layers",
+      "Behavioral",
+      "Structural",
+      "Creational"
+    ],
+    3,
+    "Creational is the correct answer."
+  ],
+  [
+    "Which of the following is NOT a feature of the Agile model?",
+    [
+      "Incremental delivery",
+      "Adaptiveness to changing requirements",
+      "Collaboration between stakeholders and development teams",
+      "A sequential, non-iterative process"
+    ],
+    3,
+    "A sequential, non-iterative process is the correct answer."
+  ],
+  [
+    "A feature is added by implementing a new extension rather than rewriting stable code. Which benefit most directly follows from preserving existing code?",
+    [
+      "An automatic guarantee of maximum runtime performance",
+      "Reduced risk of introducing regressions into existing behavior",
+      "A guarantee that no integration tests are required",
+      "Elimination of all initial design effort"
+    ],
+    1,
+    "Reduced risk of introducing regressions into existing behavior is the correct answer."
+  ],
+  [
+    "Stakeholders agree that a voice assistant will not be built in this release. Under MoSCoW, it is a:",
+    [
+      "Won't-have",
+      "Should-have",
+      "Must-have",
+      "Could-have"
+    ],
+    0,
+    "Won't-have is the correct answer."
+  ],
+  [
+    "A team chooses between architectures and patterns before clarifying its project's constraints. Which decision principle is missing?",
+    [
+      "Select design solutions according to project needs and recurring design problems.",
+      "Treat a design pattern as a substitute for all architectural decisions.",
+      "Apply every pattern to every class regardless of the problem.",
+      "Always choose the architecture with the largest number of components."
+    ],
+    0,
+    "Select design solutions according to project needs and recurring design problems. is the correct answer."
+  ],
+  [
+    "In the V-Model, Requirement Analysis is paired with which testing phase?",
+    [
+      "Integration testing",
+      "Acceptance testing",
+      "System testing",
+      "Unit testing"
+    ],
+    1,
+    "Acceptance testing is the correct answer."
+  ],
+  [
+    "An application represents each user action as an object so actions can be stored and undone. Which pattern most directly supports this purpose?",
+    [
+      "Adapter",
+      "Observer",
+      "Factory Method",
+      "Command"
+    ],
+    3,
+    "Command is the correct answer."
+  ],
+  [
+    "An artifact's author presents the design to diverse colleagues, who discuss defects and possible improvements interactively. Which method is most directly represented?",
+    [
+      "Management review",
+      "Walkthrough",
+      "Regression testing",
+      "Formal inspection with independent preparation required"
+    ],
+    1,
+    "Walkthrough is the correct answer."
+  ],
+  [
+    "Developers use specialized terminology that non-technical stakeholders misunderstand, causing important needs to be omitted. Which challenge is primary?",
+    [
+      "Insufficient computing resources",
+      "Unrealistic schedules",
+      "Communication barriers",
+      "Requirement versioning"
+    ],
+    2,
+    "Communication barriers is the correct answer."
+  ],
+  [
+    "Which statement gives the most complete scope of software engineering?",
+    [
+      "It begins with deployment and ends at the first defect correction.",
+      "It concerns management and planning, leaving technical decisions outside engineering.",
+      "It covers design through development, testing, deployment, maintenance and management.",
+      "It concerns implementation and testing, with operations outside its scope."
+    ],
+    2,
+    "It covers design through development, testing, deployment, maintenance and management. is the correct answer."
+  ],
+  [
+    "What distinguishes Builder from Singleton?",
+    [
+      "Both primarily convert incompatible interfaces.",
+      "Builder controls access to an existing object; Singleton notifies observers.",
+      "Builder organizes stepwise construction; Singleton restricts a class to one instance.",
+      "Builder requires a single shared instance; Singleton constructs complex objects step by step."
+    ],
+    2,
+    "Builder organizes stepwise construction; Singleton restricts a class to one instance. is the correct answer."
+  ],
+  [
+    "A technically correct feature is abandoned when its sponsor cancels funding. What is the most appropriate distinction?",
+    [
+      "Cancellation proves the component contains coding errors.",
+      "Cancellation is necessarily a form of software incompatibility.",
+      "A correct component guarantees project success.",
+      "A project can fail even if a component works correctly."
+    ],
+    3,
+    "A project can fail even if a component works correctly. is the correct answer."
+  ]
+
+    ["A team uses a flowchart to reconcile information from several interviews. What is the principal purpose of this practice?", ["Organize and communicate requirements insights visually.", "Guarantee the implementation is defect-free.", "Eliminate the need to resolve competing demands.", "Replace all stakeholder validation."], 0, "A flowchart organizes and communicates requirements insights visually."],
+    ["Software engineering is described as the application of a ________ approach to the development, operation and maintenance of software.", ["documented, fixed, sequential", "creative, rapid, intuitive", "systematic, disciplined, quantifiable", "informal, flexible, iterative"], 2, "Software engineering applies a systematic, disciplined and quantifiable approach."],
+    ["A news app must provide core functionality immediately, with extra capabilities added as separate planned releases. Which model is explicitly suggested in the lecture question?", ["V-Model", "Incremental", "Waterfall", "Big Bang"], 1, "The Incremental model delivers functionality in planned releases."],
+    ["Requirements remain vague while new features are added without approval. Which combination of problems best explains increasing costs?", ["Ambiguity and uncontrolled scope creep", "Clear scope and accurate documentation", "Strong prioritization and iterative validation", "Traceability and effective stakeholder alignment"], 0, "Ambiguity and uncontrolled scope creep increase project costs."],
+    ["Why can assigning separate responsibilities to separate classes simplify unit testing?", ["Each class must now perform every operation of the system.", "Unit testing becomes unnecessary when classes are small.", "Every independent responsibility requires changes to all other classes.", "Each test can focus on a narrower behavior with fewer unrelated dependencies."], 3, "Separate responsibilities allow tests to focus on narrower behaviours."],
+    ["At which CMMI maturity level are processes measured and controlled?", ["Quantitatively Managed", "Optimizing", "Defined", "Managed"], 0, "Quantitatively Managed is the maturity level where processes are measured and controlled."],
+    ["A requirement reads: \"The application shall be fast.\" Which correction most directly applies clarity and precision?", ["Classify it as Must-have without specifying its meaning.", "Assign a developer without refining the statement.", "Move the statement from the SRS to a task board unchanged.", "Specify a measurable response-time threshold."], 3, "A measurable response-time threshold makes the requirement precise."],
+    ["A company integrates security checks and automated quality assessment into a continuous delivery pipeline. Which combination of emerging SQA practices is illustrated?", ["Management reviews in place of security integration", "ISO 9001 certification and prohibition of deployment automation", "DevSecOps and continuous quality assurance in CI/CD", "CMMI Initial and manual inspection only"], 2, "DevSecOps integrates security into development and delivery pipelines."],
+    ["A team must identify quality characteristics against which to evaluate a software product. Which standard is explicitly associated with that purpose?", ["CMMI maturity level 2", "IEEE 730", "ISO/IEC 25010", "ISO 9001"], 2, "ISO/IEC 25010 identifies software product quality characteristics."],
+    ["Which combination correctly matches standards and frameworks to their stated purposes?", ["All three prescribe the same five process maturity levels.", "ISO/IEC 25010 — product quality characteristics; ISO 9001 — quality management; IEEE 730 — SQA plans", "ISO/IEC 25010 — maturity levels; ISO 9001 — SQA plans; IEEE 730 — product characteristics", "ISO/IEC 25010 — SQA plans; ISO 9001 — product metrics; IEEE 730 — maturity levels"], 1, "ISO/IEC 25010 covers product quality, ISO 9001 covers quality management, and IEEE 730 covers SQA plans."],
+    ["A team has agreed on a feature but must express its behaviour in precise formal documentation. Which activity is central?", ["Management", "Prioritization alone", "Elicitation", "Specification"], 3, "Specification documents requirements precisely."],
+    ["A team detects a critical integration issue only after implementation. Which weakness of the simplified Waterfall approach is illustrated?", ["Unpredictable iterative scope", "Excessive customer participation", "Late discovery of defects", "Early test-planning overhead"], 2, "Waterfall can lead to late discovery of defects."],
+    ["The team lacks enough developers and time to implement a fixed, well-understood specification. Which cause is best supported by those facts alone?", ["Conflicting stakeholder priorities", "Incompatibility", "Insufficient resources", "Unclear requirements"], 2, "Insufficient resources means there is not enough time or personnel."],
+    ["A class validates invoices, stores them and sends notifications. Each responsibility changes for different business reasons. Which principle is most directly implicated?", ["Dependency Inversion Principle", "Open/Closed Principle", "Single Responsibility Principle", "Liskov Substitution Principle"], 2, "The Single Responsibility Principle states that a class should have one reason to change."],
+    ["Customisable colour themes will be included only if time and budget allow. Under MoSCoW, this is a:", ["Should-have", "Must-have", "Could-have", "Won't-have"], 2, "Could-have features are optional and included if time and resources allow."],
+    ["Which evidence most directly supports the term quantifiable in the lecture definition?", ["A manager's preference for a particular language", "A documented commitment to use good practices", "Measured defect and performance outcomes against stated targets", "A team's informal judgement that the design is elegant"], 2, "Quantifiable means measuring outcomes against stated targets."],
+    ["An SQA team needs to maintain a shared record of bugs, assignments and project-related progress. Which listed tool directly supports that purpose?", ["SonarQube", "Selenium", "A code compiler", "JIRA"], 3, "JIRA supports bug tracking, assignments and project progress."],
+    ["Days before release, a team finds a known security vulnerability, and management wants to ship on schedule. Which action best reflects ethical practice?", ["Ship, since deadlines outrank defects", "Remove the vulnerability from the test report", "Escalate the issue and delay the release, or disclose the risk, until it is addressed", "Ship on time and patch later without informing users"], 2, "Ethical practice requires escalating and addressing known security risks."],
+    ["Why can a V-Model project still discover user-experience problems late?", ["Some defects require an implemented system and actual user interaction.", "The model forbids acceptance testing.", "The model requires all testing to occur before requirements gathering.", "Test planning guarantees all user experience defects are already known."], 0, "Some user-experience defects only become visible during actual interaction."],
+    ["A project manager labels all 14 features of a release as Must-have. Which evaluation is most accurate?", ["It defeats the purpose of prioritisation and leaves the team without a clear focus", "It is acceptable because stakeholders requested every feature", "It is the recommended way to protect scope", "It guarantees on-time delivery"], 0, "Prioritisation requires distinguishing essential features from less important ones."],
+    ["A feature is important to stakeholders, but the release can proceed with a manual workaround if the feature is delayed. Under MoSCoW, it is a:", ["Should-have", "Could-have", "Must-have", "Won't-have"], 0, "Should-have features are important but can be managed temporarily with a workaround."],
+    ["A company has standardized, consistently applied development processes across its projects, but has not yet established quantitative process control. Which CMMI level is most directly represented?", ["Managed", "Quantitatively Managed", "Optimizing", "Defined"], 3, "Defined means processes are standardized across the organization."],
+    ["A payroll system has fixed, fully documented requirements and is being built with the Waterfall model. After testing has begun, the client asks for a new tax rule. Which statement best describes the consequence?", ["It causes costly rework because modifying a completed phase is difficult", "It is easily absorbed because Waterfall phases repeat until the product is complete", "It has no impact because testing is independent of requirements", "The project automatically switches to the Spiral model"], 0, "Waterfall changes can cause costly rework because completed phases are difficult to modify."],
+    ["Which sequence correctly describes one cycle of the Spiral model?", ["Development, Planning, Evaluation, Risk Analysis", "Planning, Risk Analysis, Development, Evaluation", "Risk Analysis, Planning, Evaluation, Development", "Planning, Development, Risk Analysis, Evaluation"], 1, "A Spiral cycle follows Planning, Risk Analysis, Development and Evaluation."],
+    ["Which trade-off is most characteristic of the V-Model?", ["Constant feature reprioritization versus weak initial scope", "Early test planning and structured quality checks versus higher upfront effort and inflexibility", "Formal risk cycles versus the need for specialist analysts", "Low initial effort versus no requirements definition"], 1, "The V-Model provides structured testing but requires upfront effort and stable requirements."],
+    ["In the lecture's simplified Waterfall model, which feature most explains its predictable milestone structure?", ["Repeated refinement of the same components", "Sequential stages with distinct deliverables", "Continuous reprioritization of scope", "Risk-driven selection of each new cycle"], 1, "Waterfall uses sequential stages with distinct deliverables."],
+    ["Which pairing correctly matches an SQA concern to the phase at which the lecture places it?", ["Design phase — regression testing of maintenance updates", "Requirements phase — validation of specifications", "Maintenance phase — initial requirements specification only", "Implementation phase — user acceptance testing as its sole quality activity"], 1, "Requirements validation checks that specifications reflect stakeholder needs."],
+    ["A signed requirements document is checked with stakeholders to determine whether it actually reflects their needs. Which activity is central?", ["Elicitation", "Validation", "Implementation", "Version control"], 1, "Validation checks whether requirements correctly reflect stakeholder needs."],
+    ["A small, low-risk utility is assigned an elaborate Spiral process. Which disadvantage is most relevant?", ["Its strict linearity prohibits repeated development.", "It prevents early evaluation of alternatives.", "Risk-analysis overhead can be disproportionate to project size.", "The model has no mechanism for managing risk."], 2, "Spiral risk-analysis overhead may be excessive for small projects."],
+    ["An organization establishes basic project management practices but lacks consistent organization-wide standard processes. Which CMMI level is the closest fit?", ["Defined", "Managed", "Optimizing", "Initial"], 1, "Managed represents established basic project management practices."],
+    ["The marketing team prioritises aesthetics while the IT team prioritises system performance. Which requirements gathering challenge is this?", ["Limited domain understanding", "Conflicting stakeholder priorities", "Unrealistic expectations", "Ambiguity in requirements"], 1, "Different stakeholder groups have conflicting priorities."],
+    ["Which elicitation technique analyses workflows by watching users interact with the current system?", ["Observation", "Workshops", "Prototyping", "Surveys"], 0, "Observation involves watching users perform tasks."],
+    ["A stakeholder group confirms the current interpretation, then reviews revised requirements after new evidence appears. Which best practice is illustrated?", ["Iterative validation", "Static code inspection", "Uncontrolled scope expansion", "One-time elicitation"], 0, "Iterative validation reviews requirements repeatedly as new evidence appears."],
+    ["A directory contains files and other directories, and a client must treat both a group and an individual item uniformly. Which pattern fits?", ["Observer", "Adapter", "Composite", "Builder"], 2, "Composite allows individual objects and groups of objects to be treated uniformly."],
+    ["Representatives of the intended users assess whether the delivered solution is acceptable for their needs. Which testing level is illustrated?", ["Acceptance testing", "Static code analysis", "Unit testing", "Component integration testing alone"], 0, "Acceptance testing checks whether the system meets user needs."],
+    ["A platform needs individual business services that can be deployed independently and scaled separately. Which architectural style most directly satisfies these needs?", ["A single layered monolith", "Microservices", "MVC alone", "Composite pattern"], 1, "Microservices allow individual services to be deployed and scaled independently."],
+    ["A hospital appointment system cannot go live without the ability to book appointments. Under MoSCoW, booking is a:", ["Won't-have", "Should-have", "Could-have", "Must-have"], 3, "Must-have features are essential for the system to function."],
+    ["Every requested feature is labeled essential, leaving the team unable to decide which to deliver first. Which difficulty is illustrated?", ["Version control", "Performance validation", "Requirements prioritization", "Domain modelling"], 2, "This illustrates difficulty with requirements prioritization."],
+    ["Which design-pattern category is primarily concerned with flexible object instantiation?", ["Architectural layers", "Behavioral", "Structural", "Creational"], 3, "Creational patterns deal with object creation and instantiation."],
+    ["Which of the following is NOT a feature of the Agile model?", ["Incremental delivery", "Adaptiveness to changing requirements", "Collaboration between stakeholders and development teams", "A sequential, non-iterative process"], 3, "Agile is iterative rather than sequential and non-iterative."],
+    ["A feature is added by implementing a new extension rather than rewriting stable code. Which benefit most directly follows from preserving existing code?", ["An automatic guarantee of maximum runtime performance", "Reduced risk of introducing regressions into existing behavior", "A guarantee that no integration tests are required", "Elimination of all initial design effort"], 1, "Preserving existing code reduces the risk of introducing regressions."],
+    ["Stakeholders agree that a voice assistant will not be built in this release. Under MoSCoW, it is a:", ["Won't-have", "Should-have", "Must-have", "Could-have"], 0, "Won't-have features are excluded from the current release."],
+    ["A team chooses between architectures and patterns before clarifying its project's constraints. Which decision principle is missing?", ["Select design solutions according to project needs and recurring design problems.", "Treat a design pattern as a substitute for all architectural decisions.", "Apply every pattern to every class regardless of the problem.", "Always choose the architecture with the largest number of components."], 0, "Design solutions should be selected according to project needs and recurring problems."],
+    ["In the V-Model, Requirement Analysis is paired with which testing phase?", ["Integration testing", "Acceptance testing", "System testing", "Unit testing"], 1, "Requirement Analysis is paired with Acceptance Testing."],
+    ["An application represents each user action as an object so actions can be stored and undone. Which pattern most directly supports this purpose?", ["Adapter", "Observer", "Factory Method", "Command"], 3, "The Command pattern represents actions as objects."],
+    ["An artifact's author presents the design to diverse colleagues, who discuss defects and possible improvements interactively. Which method is most directly represented?", ["Management review", "Walkthrough", "Regression testing", "Formal inspection with independent preparation required"], 1, "A walkthrough involves the author presenting work for interactive discussion."],
+    ["Developers use specialized terminology that non-technical stakeholders misunderstand, causing important needs to be omitted. Which challenge is primary?", ["Insufficient computing resources", "Unrealistic schedules", "Communication barriers", "Requirement versioning"], 2, "Communication barriers occur when stakeholders misunderstand technical terminology."],
+    ["Which statement gives the most complete scope of software engineering?", ["It begins with deployment and ends at the first defect correction.", "It concerns management and planning, leaving technical decisions outside engineering.", "It covers design through development, testing, deployment, maintenance and management.", "It concerns implementation and testing, with operations outside its scope."], 2, "Software engineering covers design, development, testing, deployment, maintenance and management."],
+    ["What distinguishes Builder from Singleton?", ["Both primarily convert incompatible interfaces.", "Builder controls access to an existing object; Singleton notifies observers.", "Builder organizes stepwise construction; Singleton restricts a class to one instance.", "Builder requires a single shared instance; Singleton constructs complex objects step by step."], 2, "Builder supports stepwise construction; Singleton restricts a class to one instance."],
+    ["A technically correct feature is abandoned when its sponsor cancels funding. What is the most appropriate distinction?", ["Cancellation proves the component contains coding errors.", "Cancellation is necessarily a form of software incompatibility.", "A correct component guarantees project success.", "A project can fail even if a component works correctly."], 3, "A project can fail for reasons such as funding even when its software component works correctly."]
+
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+  // 1–10: Introduction and Key Concepts of SQA
+  [
+    "What is the main purpose of Software Quality Assurance (SQA)?",
+    [
+      "To ensure software products and processes comply with defined requirements, standards, and procedures",
+      "To increase the number of software developers",
+      "To eliminate the need for software testing",
+      "To make software development more expensive"
+    ],
+    0,
+    "SQA ensures that software products and development processes meet established requirements, standards, and procedures."
+  ],
+  [
+    "Which of the following is an economic benefit of SQA?",
+    [
+      "Increasing project delays",
+      "Reducing costly bug fixes later in development",
+      "Increasing software complexity",
+      "Reducing communication between developers"
+    ],
+    1,
+    "Identifying defects early reduces the cost of fixing them later in development."
+  ],
+  [
+    "How does SQA help build user trust?",
+    [
+      "By making software more expensive",
+      "By reducing the number of developers",
+      "By building confidence in software reliability",
+      "By avoiding software documentation"
+    ],
+    2,
+    "SQA improves confidence that software will operate reliably and meet user expectations."
+  ],
+  [
+    "Which of the following describes compliance as an importance of SQA?",
+    [
+      "Making software development faster at all costs",
+      "Reducing the number of software features",
+      "Increasing the number of project managers",
+      "Meeting legal and industry-specific quality requirements"
+    ],
+    3,
+    "SQA helps organizations meet legal and industry-specific quality requirements."
+  ],
+  [
+    "Which of the following is a quality dimension in SQA?",
+    [
+      "Functionality",
+      "Advertising",
+      "Marketing",
+      "Recruitment"
+    ],
+    0,
+    "Functionality is one of the software quality dimensions identified in the lecture."
+  ],
+  [
+    "Which of these is NOT listed as a software quality dimension in the lecture?",
+    [
+      "Reliability",
+      "Usability",
+      "Portability",
+      "Profitability"
+    ],
+    3,
+    "The listed quality dimensions are functionality, reliability, usability, efficiency, maintainability, and portability."
+  ],
+  [
+    "What does MTTF stand for in software quality metrics?",
+    [
+      "Maximum Testing Time Function",
+      "Mean Time to Failure",
+      "Minimum Time to Fix",
+      "Measured Testing and Failure"
+    ],
+    1,
+    "MTTF stands for Mean Time to Failure and is one of the metrics used in SQA."
+  ],
+  [
+    "Which of the following is an SQA metric?",
+    [
+      "Employee attendance",
+      "Marketing performance",
+      "Defect density",
+      "Company revenue"
+    ],
+    2,
+    "Defect density is used to measure the number of defects relative to a specified amount of software."
+  ],
+  [
+    "Which group represents stakeholders involved in SQA?",
+    [
+      "Developers, testers, project managers, and end-users",
+      "Only software developers",
+      "Only company directors",
+      "Only customers and suppliers"
+    ],
+    0,
+    "SQA stakeholders include developers, testers, project managers, and end-users."
+  ],
+  [
+    "What is code coverage used to measure?",
+    [
+      "The number of employees writing code",
+      "The amount of money spent on coding",
+      "The number of programming languages used",
+      "How much of the code is exercised by tests"
+    ],
+    3,
+    "Code coverage measures how much of the software code is executed during testing."
+  ],
+
+  // 11–18: SQA in the SDLC and Effective Methods
+  [
+    "What is the role of SQA during the requirements phase?",
+    [
+      "Performing regression testing",
+      "Validating specifications",
+      "Conducting code reviews",
+      "Deploying the software"
+    ],
+    1,
+    "During the requirements phase, SQA focuses on validating specifications."
+  ],
+  [
+    "Which SQA activity is associated with the design phase?",
+    [
+      "Issue tracking",
+      "Acceptance testing",
+      "Reviewing architecture and design documents",
+      "Writing marketing reports"
+    ],
+    2,
+    "SQA reviews architecture and design documents to identify possible quality issues."
+  ],
+  [
+    "What is an important SQA activity during implementation?",
+    [
+      "Code reviews and static analysis",
+      "Customer acceptance",
+      "Market research",
+      "Project advertising"
+    ],
+    0,
+    "Code reviews and static analysis help identify defects during implementation."
+  ],
+  [
+    "Which activities are associated with the testing phase of the SDLC?",
+    [
+      "Planning and budgeting only",
+      "Architecture and design reviews",
+      "Requirements validation only",
+      "Unit, integration, system, and acceptance testing"
+    ],
+    3,
+    "These four testing activities are identified as part of SQA during the testing phase."
+  ],
+  [
+    "What is an important SQA activity during the maintenance phase?",
+    [
+      "Initial requirements gathering",
+      "Regression testing and issue tracking",
+      "Creating the original architecture",
+      "Writing the first version of the source code"
+    ],
+    1,
+    "Regression testing and issue tracking help maintain software quality after changes."
+  ],
+  [
+    "What is the main purpose of effective SQA methods?",
+    [
+      "To increase the size of the development team",
+      "To eliminate project documentation",
+      "To ensure high software quality through systematic and structured approaches",
+      "To avoid communication among team members"
+    ],
+    2,
+    "SQA methods provide systematic and structured approaches for maintaining high quality."
+  ],
+  [
+    "Which of the following is classified as a preventive SQA method?",
+    [
+      "Inspections and walkthroughs",
+      "Production monitoring only",
+      "Final deployment",
+      "Customer complaints"
+    ],
+    0,
+    "Inspections and walkthroughs are preventive methods used during early development stages."
+  ],
+  [
+    "Which of the following is classified as a detective SQA method in the lecture?",
+    [
+      "Requirements planning",
+      "Early design discussions",
+      "Initial project scheduling",
+      "Testing and reviews"
+    ],
+    3,
+    "Testing and reviews are detective methods used to identify defects."
+  ],
+
+  // 19–27: Inspections, Walkthroughs, and Reviews
+  [
+    "What is a software inspection?",
+    [
+      "An informal conversation between customers",
+      "A rigorous examination of software artifacts by a trained team to detect defects",
+      "A method of advertising software",
+      "A process of installing software"
+    ],
+    1,
+    "Inspections involve trained team members rigorously examining software artifacts to identify defects."
+  ],
+  [
+    "Which of the following is the FIRST step in an inspection?",
+    [
+      "Reporting results",
+      "Follow-up",
+      "Planning",
+      "Inspection meeting"
+    ],
+    2,
+    "Planning is the first step in the inspection process."
+  ],
+  [
+    "Which of the following correctly represents the inspection process?",
+    [
+      "Planning, preparation, inspection meeting, reporting results, follow-up",
+      "Testing, deployment, marketing, maintenance, planning",
+      "Preparation, deployment, coding, advertising, follow-up",
+      "Planning, coding, deployment, marketing, reporting"
+    ],
+    0,
+    "The five inspection steps are planning, preparation, inspection meeting, reporting results, and follow-up."
+  ],
+  [
+    "What is one major benefit of software inspections?",
+    [
+      "They eliminate the need for project managers",
+      "They increase the number of software defects",
+      "They prevent all future software changes",
+      "They provide a high defect detection rate"
+    ],
+    3,
+    "Inspections help identify defects effectively and can reduce overall project costs."
+  ],
+  [
+    "What is a software walkthrough?",
+    [
+      "A formal examination conducted only by external auditors",
+      "An informal review process led by the author of the software artifact or responsible team",
+      "A process of deploying software to users",
+      "A method of measuring network speed"
+    ],
+    1,
+    "A walkthrough is an informal review led by the author or responsible team."
+  ],
+  [
+    "Which of the following is a key feature of walkthroughs?",
+    [
+      "No interaction between team members",
+      "Only automated testing",
+      "Interactive discussions",
+      "Automatic software deployment"
+    ],
+    2,
+    "Walkthroughs encourage interactive discussions to identify potential improvements and defects."
+  ],
+  [
+    "Which is a recommended best practice when conducting walkthroughs?",
+    [
+      "Include diverse team members",
+      "Exclude developers from discussions",
+      "Conduct them only after deployment",
+      "Avoid discussing possible defects"
+    ],
+    0,
+    "Including diverse team members provides different perspectives and helps identify potential problems."
+  ],
+  [
+    "What is the main focus of a technical review?",
+    [
+      "Business advertising",
+      "Employee salaries",
+      "Customer purchasing habits",
+      "Technical correctness"
+    ],
+    3,
+    "Technical reviews examine whether software-related work is technically correct."
+  ],
+  [
+    "What is the main focus of a management review?",
+    [
+      "Programming language selection only",
+      "Alignment with business goals",
+      "Code indentation only",
+      "Automated browser testing"
+    ],
+    1,
+    "Management reviews examine whether project activities align with business objectives."
+  ],
+
+  // 28–35: Reviews, Frameworks, ISO and CMMI
+  [
+    "What is the main focus of a code review?",
+    [
+      "Project advertising",
+      "Employee performance",
+      "Code quality and adherence to standards",
+      "Software pricing"
+    ],
+    2,
+    "Code reviews examine the quality of source code and whether it follows established standards."
+  ],
+  [
+    "Which of the following is an advantage of software reviews?",
+    [
+      "They encourage collaboration among team members",
+      "They eliminate the need for testing",
+      "They increase software defects",
+      "They prevent communication"
+    ],
+    0,
+    "Reviews encourage collaboration and improve understanding among team members."
+  ],
+  [
+    "Why are frameworks used in SQA?",
+    [
+      "To make every project use different procedures",
+      "To remove all quality standards",
+      "To increase development costs",
+      "To provide structured guidance and standardize processes across projects"
+    ],
+    3,
+    "Frameworks provide guidance and help organizations maintain consistent quality processes."
+  ],
+  [
+    "Which of the following is a key component of an SQA framework?",
+    [
+      "Advertisements",
+      "Policies",
+      "Customer discounts",
+      "Employee entertainment"
+    ],
+    1,
+    "Policies, procedures, and standards are the key components identified in the lecture."
+  ],
+  [
+    "What does ISO/IEC 25010 define?",
+    [
+      "Employee recruitment procedures",
+      "Company financial regulations",
+      "Software quality characteristics such as functionality, reliability, and security",
+      "Programming language syntax"
+    ],
+    2,
+    "ISO/IEC 25010 defines software quality characteristics, including functionality, reliability, and security."
+  ],
+  [
+    "What is the main purpose of ISO 9001?",
+    [
+      "To ensure organizations follow quality management principles",
+      "To provide automated functional testing",
+      "To manage source code repositories",
+      "To replace all software developers"
+    ],
+    0,
+    "ISO 9001 focuses on quality management principles within organizations."
+  ],
+  [
+    "Which of the following is an impact of ISO standards?",
+    [
+      "They eliminate the need for software maintenance",
+      "They prevent organizations from trading internationally",
+      "They increase the number of software defects",
+      "They boost global market acceptance and help achieve certification"
+    ],
+    3,
+    "ISO standards can improve global market acceptance and support certification."
+  ],
+  [
+    "What is the main purpose of Capability Maturity Model Integration (CMMI)?",
+    [
+      "To develop programming languages",
+      "To improve process maturity in software development",
+      "To replace software testing tools",
+      "To manage customer payments"
+    ],
+    1,
+    "CMMI provides a maturity model for improving software development processes."
+  ],
+
+  // 36–42: CMMI Levels, Global Standards, and Tools
+  [
+    "How many maturity levels are presented in the CMMI model in the lecture?",
+    [
+      "Three",
+      "Four",
+      "Five",
+      "Seven"
+    ],
+    2,
+    "The lecture presents five CMMI maturity levels: Initial, Managed, Defined, Quantitatively Managed, and Optimizing."
+  ],
+  [
+    "Which CMMI maturity level describes ad hoc and chaotic processes?",
+    [
+      "Initial",
+      "Managed",
+      "Defined",
+      "Optimizing"
+    ],
+    0,
+    "Initial is the first maturity level and is characterized by ad hoc and chaotic processes."
+  ],
+  [
+    "Which CMMI level involves basic project management practices?",
+    [
+      "Initial",
+      "Defined",
+      "Optimizing",
+      "Managed"
+    ],
+    3,
+    "Managed is the second maturity level and involves basic project management practices."
+  ],
+  [
+    "Which CMMI maturity level involves standardized and consistent processes?",
+    [
+      "Initial",
+      "Defined",
+      "Managed",
+      "Optimizing"
+    ],
+    1,
+    "Defined is the third level, where processes become standardized and consistent."
+  ],
+  [
+    "At which CMMI maturity level are processes measured and controlled?",
+    [
+      "Initial",
+      "Managed",
+      "Quantitatively Managed",
+      "Optimizing"
+    ],
+    2,
+    "Quantitatively Managed is the fourth level, where processes are measured and controlled."
+  ],
+  [
+    "Which CMMI maturity level focuses on continuous process improvement?",
+    [
+      "Managed",
+      "Initial",
+      "Defined",
+      "Optimizing"
+    ],
+    3,
+    "Optimizing is the fifth maturity level and focuses on continuous process improvement."
+  ],
+  [
+    "What is the purpose of IEEE 730?",
+    [
+      "To define Software Quality Assurance Plans",
+      "To perform automated browser testing",
+      "To manage project budgets",
+      "To define programming language syntax"
+    ],
+    0,
+    "IEEE 730 is identified in the lecture as a standard for Software Quality Assurance Plans."
+  ],
+
+  // 43–50: SQA Tools, Challenges, Best Practices and Future
+  [
+    "Which tool is commonly used for tracking bugs and managing projects?",
+    [
+      "Selenium",
+      "JIRA",
+      "SonarQube",
+      "Photoshop"
+    ],
+    1,
+    "JIRA is used for tracking bugs and managing projects."
+  ],
+  [
+    "Which tool is used for automated functional testing?",
+    [
+      "JIRA",
+      "SonarQube",
+      "Selenium",
+      "Microsoft Word"
+    ],
+    2,
+    "Selenium is used to automate functional testing."
+  ],
+  [
+    "Which tool is used for static code analysis?",
+    [
+      "SonarQube",
+      "JIRA",
+      "Selenium",
+      "PowerPoint"
+    ],
+    0,
+    "SonarQube analyzes source code to identify potential quality issues without executing the program."
+  ],
+  [
+    "What should an organization consider when selecting an SQA tool?",
+    [
+      "The tool's popularity alone",
+      "The number of advertisements for the tool",
+      "Whether the tool is expensive",
+      "Project requirements and team familiarity with the tool"
+    ],
+    3,
+    "The right tool should match project requirements and be familiar to the team using it."
+  ],
+  [
+    "Which of the following is a major challenge in SQA?",
+    [
+      "Having too many quality standards",
+      "Adapting to rapid technology changes",
+      "Using software documentation",
+      "Conducting project meetings"
+    ],
+    1,
+    "Rapid technology changes make it challenging for SQA processes and teams to remain effective."
+  ],
+  [
+    "Which strategy can help overcome SQA challenges?",
+    [
+      "Avoiding team training",
+      "Reducing communication",
+      "Investing in continuous training and automating repetitive tasks",
+      "Ignoring software defects"
+    ],
+    2,
+    "Continuous training and automation help teams adapt to changes and improve quality assurance."
+  ],
+  [
+    "Which of the following is a best practice in SQA?",
+    [
+      "Focusing on early defect detection and establishing clear quality benchmarks",
+      "Waiting until deployment to identify defects",
+      "Avoiding collaboration between departments",
+      "Disabling automated testing"
+    ],
+    0,
+    "Early defect detection, clear quality benchmarks, collaboration, and automation are recommended SQA practices."
+  ],
+  [
+    "Which of the following represents an emerging trend in the future of SQA?",
+    [
+      "Removing security from software development",
+      "Ending automated testing",
+      "Avoiding continuous integration",
+      "AI-driven testing, DevSecOps, and continuous quality assurance in CI/CD pipelines"
+    ],
+    3,
+    "The lecture identifies AI-driven automated testing, DevSecOps, and continuous quality assurance in CI/CD pipelines as emerging trends."
+  ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>
